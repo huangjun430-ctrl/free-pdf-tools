@@ -177,7 +177,7 @@
         .game-frame-wrap.playing .game-cover { opacity: 0; pointer-events: none; }
       </style>
       <section class="game-break" aria-label="Breakout Game">
-        <button type="button" class="game-break-toggle" id="gameBreakToggle" aria-expanded="false">🎮 转换中？玩一局打砖块 · Take a Break</button>
+        <button type="button" class="game-break-toggle" id="gameBreakToggle" aria-expanded="false" data-i18n="gameBreakExpand">🎮 Converting? Take a Break</button>
         <div class="game-frame-wrap hidden" id="gameFrameWrap">
           <iframe id="breakoutFrame" data-src="breakout.html" title="Cyber Neon Breakout" loading="lazy" scrolling="no"></iframe>
           <div class="game-cover" id="gameCover"><span>🎮 Hover to play</span></div>
@@ -513,7 +513,8 @@
       toggle.addEventListener("click", function () {
         var isHidden = wrap.classList.toggle("hidden");
         toggle.setAttribute("aria-expanded", String(!isHidden));
-        toggle.textContent = isHidden ? "🎮 转换中？玩一局打砖块 · Take a Break" : "🎮 收起游戏 · Hide Game";
+        toggle.setAttribute("data-i18n", isHidden ? "gameBreakExpand" : "gameBreakCollapse");
+        toggle.textContent = window.PDFToolsI18n ? PDFToolsI18n.t(toggle.getAttribute("data-i18n")) : (isHidden ? "🎮 Converting? Take a Break" : "🎮 Hide Game");
         if (!isHidden && !loaded) {
           loaded = true;
           frame.addEventListener("load", function () { fit(); setTimeout(fit, 400); });
