@@ -56,6 +56,8 @@
       previewLabel: "内容预览",
       fileInfoPages: "{pages} 页 · {size}",
       dragReorderHint: "提示：可拖动列表项或点击上下箭头调整顺序",
+      gameBreakExpand: "🎮 转换中？玩一局打砖块",
+      gameBreakCollapse: "🎮 收起游戏",
 
       // Common errors
       errInvalidPdf: "请选择有效的 PDF 文件（.pdf）。",
@@ -295,6 +297,8 @@
       previewLabel: "Preview",
       fileInfoPages: "{pages} pages · {size}",
       dragReorderHint: "Tip: Drag items or use the arrow buttons to reorder",
+      gameBreakExpand: "🎮 Converting? Take a Break",
+      gameBreakCollapse: "🎮 Hide Game",
 
       // Common errors
       errInvalidPdf: "Please select a valid PDF file (.pdf).",
