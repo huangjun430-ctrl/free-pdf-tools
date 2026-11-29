@@ -951,3 +951,5 @@ main {
     padding: 20px;
   }
 }
+
+.simplified-badge { display: inline-block; vertical-align: middle; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #0b3b46; background: linear-gradient(135deg, rgba(0,245,255,.25), rgba(184,41,255,.25)); border: 1px solid #00c8d7; border-radius: 999px; padding: 3px 10px; margin-left: 8px; }
