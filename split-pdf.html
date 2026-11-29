@@ -167,6 +167,23 @@
         <div class="local-notice" data-i18n="localNotice">🔒 Files are processed locally in your browser and are never uploaded to any server.</div>
       </section>
 
+      <style>
+        .game-break { margin: 22px 0 8px; text-align: center; }
+        .game-break-toggle { cursor: pointer; font: inherit; font-weight: 700; font-size: 15px; padding: 11px 22px; border-radius: 10px; border: 1px solid #00c8d7; background: linear-gradient(135deg, rgba(0,245,255,.14), rgba(184,41,255,.14)); color: #0b3b46; }
+        .game-break-toggle:hover { box-shadow: 0 0 16px rgba(0,245,255,.35); }
+        .game-frame-wrap { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid #e3e8f0; box-shadow: 0 6px 24px rgba(15,23,42,.08); background: #05060f; margin-top: 14px; text-align: left; }
+        .game-frame-wrap iframe { display: block; width: 100%; height: 820px; border: 0; background: #05060f; }
+        .game-cover { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(5,6,15,.55); color: #e8f7ff; font-size: 20px; font-weight: 800; letter-spacing: 2px; text-shadow: 0 0 16px rgba(0,245,255,.6); transition: opacity .25s ease; }
+        .game-frame-wrap.playing .game-cover { opacity: 0; pointer-events: none; }
+      </style>
+      <section class="game-break" aria-label="Breakout Game">
+        <button type="button" class="game-break-toggle" id="gameBreakToggle" aria-expanded="false">🎮 转换中？玩一局打砖块 · Take a Break</button>
+        <div class="game-frame-wrap hidden" id="gameFrameWrap">
+          <iframe id="breakoutFrame" data-src="breakout.html" title="Cyber Neon Breakout" loading="lazy" scrolling="no"></iframe>
+          <div class="game-cover" id="gameCover"><span>🎮 Hover to play</span></div>
+        </div>
+      </section>
+
       <section class="faq-section" aria-labelledby="faqHeading">
         <h2 id="faqHeading" class="faq-heading" data-i18n="faqHeading">Frequently Asked Questions</h2>
         <div class="faq-list">
@@ -477,6 +494,40 @@
           processBtn.disabled = false;
         }
       });
+    })();
+  </script>
+  <script>
+    // 转换等待时玩一局打砖块：点按钮展开（首次展开才加载游戏），悬停即玩、移开暂停，手机点一下开始
+    (function () {
+      var toggle = document.getElementById("gameBreakToggle");
+      var wrap = document.getElementById("gameFrameWrap");
+      var frame = document.getElementById("breakoutFrame");
+      var cover = document.getElementById("gameCover");
+      var loaded = false;
+      function fit() {
+        try {
+          var doc = frame.contentDocument;
+          if (doc) frame.style.height = doc.documentElement.scrollHeight + "px";
+        } catch (e) {}
+      }
+      toggle.addEventListener("click", function () {
+        var isHidden = wrap.classList.toggle("hidden");
+        toggle.setAttribute("aria-expanded", String(!isHidden));
+        toggle.textContent = isHidden ? "🎮 转换中？玩一局打砖块 · Take a Break" : "🎮 收起游戏 · Hide Game";
+        if (!isHidden && !loaded) {
+          loaded = true;
+          frame.addEventListener("load", function () { fit(); setTimeout(fit, 400); });
+          frame.src = frame.getAttribute("data-src");
+        }
+        if (!isHidden) setTimeout(fit, 100);
+      });
+      window.addEventListener("resize", fit);
+      wrap.addEventListener("mouseenter", function () { wrap.classList.add("playing"); });
+      wrap.addEventListener("mouseleave", function () { wrap.classList.remove("playing"); });
+      wrap.addEventListener("click", function () { wrap.classList.add("playing"); });
+      if (("ontouchstart" in window) || navigator.maxTouchPoints > 0) {
+        cover.querySelector("span").textContent = "🎮 Tap to play";
+      }
     })();
   </script>
 </body>
