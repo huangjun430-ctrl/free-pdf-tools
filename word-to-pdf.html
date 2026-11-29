@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Word to PDF — Free PDF Tools</title>
+  <meta name="description" content="Convert Word (.docx) to PDF free in your browser. Simplified version: preserves text, headings, lists, tables and images. No uploads, no sign-up." />
+  <link rel="canonical" href="https://huangjun430-ctrl.github.io/free-pdf-tools/word-to-pdf.html" />
+  <meta property="og:title" content="Word to PDF — Free PDF Tools" />
+  <meta property="og:description" content="Convert Word (.docx) to PDF free in your browser. Simplified version: preserves text, headings, lists, tables and images. No uploads, no sign-up." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://huangjun430-ctrl.github.io/free-pdf-tools/word-to-pdf.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What does “Simplified” mean?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "This tool preserves text, paragraphs, headings, lists, tables and images. Complex layouts (multi-column, headers/footers, complex table styles, WordArt) may not render faithfully. For perfect fidelity, export PDF from Word or WPS."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it handle Chinese documents?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The tool embeds a Chinese font subset covering commonly used characters, so Chinese text renders as selectable text in the PDF. Rare characters may not display; you will see a warning before the PDF is generated."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are my Word files uploaded to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Reading the .docx file and generating the PDF happen entirely in your browser. Your documents never leave your device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which Word files are supported?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Modern .docx files (Word 2007 and later) are supported. The older .doc format is not supported — open it in Word or WPS and save it as .docx first."
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+          </svg>
+        </span>
+        <span data-i18n="siteName">Free PDF Tools</span>
+      </a>
+      <nav class="header-nav" aria-label="Tools">
+        <a class="nav-link" href="pdf-to-word.html" data-i18n="navPdfToWord">PDF to Word</a>
+        <a class="nav-link" href="jpg-to-pdf.html" data-i18n="navJpgToPdf">JPG to PDF</a>
+        <a class="nav-link active" href="word-to-pdf.html">Word to PDF</a>
+        <a class="nav-link" href="pdf-to-excel.html" data-i18n="navPdfToExcel">PDF to Excel</a>
+        <a class="nav-link" href="merge-pdf.html" data-i18n="navMergePdf">Merge PDF</a>
+        <a class="nav-link" href="compress-pdf.html" data-i18n="navCompressPdf">Compress PDF</a>
+        <a class="nav-link" href="split-pdf.html" data-i18n="navSplitPdf">Split PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="tool-container">
+      <div class="breadcrumb">
+        <a href="index.html" data-i18n="backHome">← Back to all tools</a>
+      </div>
+
+      <section class="tool-header">
+        <h1>Word to PDF <span class="simplified-badge">Simplified</span></h1>
+        <p>Convert a Word (.docx) document into a PDF file, right in your browser.</p>
+        <div class="alert alert-info">Simplified version: preserves text, paragraphs, headings, lists, tables and images. Complex layouts (multi-column, headers/footers, complex table styles, WordArt) may not render faithfully; bold Chinese renders at regular weight; rare characters may not display. For perfect fidelity, export PDF from Word / WPS.</div>
+      </section>
+
+      <section class="workspace-card">
+        <div id="dropzone" class="dropzone" tabindex="0" role="button">
+          <div class="dropzone-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </div>
+          <p class="dropzone-title" data-i18n="dropTitleSingle">Drag &amp; drop a file here, or click to select</p>
+          <p class="dropzone-hint">Supports .docx files (Word 2007 and later; up to 50 MB recommended for smooth browser processing)</p>
+          <button type="button" id="browseBtn" class="btn btn-secondary" data-i18n="chooseFileBtn">Select File</button>
+          <input type="file" id="fileInput" class="file-input-hidden" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+        </div>
+
+        <div id="fileSummary" class="file-summary hidden">
+          <div class="file-summary-meta">
+            <div id="fileName" class="file-summary-name"></div>
+            <div id="fileMeta" class="file-summary-sub"></div>
+          </div>
+          <button type="button" id="clearBtn" class="btn btn-secondary btn-sm" data-i18n="clearBtn">Clear</button>
+        </div>
+
+        <div class="options-panel">
+          <h2 class="options-title" data-i18n="optionsTitle">Options</h2>
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="optPageSize">Page size</label>
+              <select id="optPageSize" class="form-select">
+                <option value="a4" selected>A4 (210 × 297 mm)</option>
+                <option value="letter">Letter (215.9 × 279.4 mm)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-area">
+          <button type="button" id="processBtn" class="btn btn-primary btn-lg" disabled>Convert to PDF</button>
+        </div>
+
+        <div id="progressWrap" class="progress-wrap hidden">
+          <div class="progress-header">
+            <span id="progressText" data-i18n="progressWorking">Processing...</span>
+            <span id="progressPct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div id="errorBox" class="alert alert-error hidden" role="alert"></div>
+        <div id="warnBox" class="alert alert-warning hidden" role="alert"></div>
+
+        <div id="resultBox" class="result-box hidden">
+          <h2 class="result-title" data-i18n="resultTitle">Ready to Download</h2>
+          <p id="resultMeta" class="result-meta"></p>
+          <div class="result-actions">
+            <button type="button" id="downloadBtn" class="btn btn-success">Download PDF</button>
+          </div>
+        </div>
+
+        <div class="local-notice" data-i18n="localNotice">🔒 Files are processed locally in your browser and are never uploaded to any server.</div>
+      </section>
+
+      <style>
+        .game-break { margin: 22px 0 8px; text-align: center; }
+        .game-break-toggle { cursor: pointer; font: inherit; font-weight: 700; font-size: 15px; padding: 11px 22px; border-radius: 10px; border: 1px solid #00c8d7; background: linear-gradient(135deg, rgba(0,245,255,.14), rgba(184,41,255,.14)); color: #0b3b46; }
+        .game-break-toggle:hover { box-shadow: 0 0 16px rgba(0,245,255,.35); }
+        .game-frame-wrap { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid #e3e8f0; box-shadow: 0 6px 24px rgba(15,23,42,.08); background: #05060f; margin-top: 14px; text-align: left; }
+        .game-frame-wrap iframe { display: block; width: 100%; height: 820px; border: 0; background: #05060f; }
+        .game-cover { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(5,6,15,.55); color: #e8f7ff; font-size: 20px; font-weight: 800; letter-spacing: 2px; text-shadow: 0 0 16px rgba(0,245,255,.6); transition: opacity .25s ease; }
+        .game-frame-wrap.playing .game-cover { opacity: 0; pointer-events: none; }
+      </style>
+      <section class="game-break" aria-label="Breakout Game">
+        <button type="button" class="game-break-toggle" id="gameBreakToggle" aria-expanded="false" data-i18n="gameBreakExpand">🎮 Converting? Take a Break</button>
+        <div class="game-frame-wrap hidden" id="gameFrameWrap">
+          <iframe id="breakoutFrame" data-src="breakout.html" title="Cyber Neon Breakout" loading="lazy" scrolling="no"></iframe>
+          <div class="game-cover" id="gameCover"><span>🎮 Hover to play</span></div>
+        </div>
+      </section>
+
+      <section class="faq-section" aria-labelledby="faqHeading">
+        <h2 id="faqHeading" class="faq-heading" data-i18n="faqHeading">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3 class="faq-question">What does “Simplified” mean?</h3>
+            <p class="faq-answer">This tool preserves text, paragraphs, headings, lists, tables and images. Complex layouts (multi-column, headers/footers, complex table styles, WordArt) may not render faithfully. For perfect fidelity, export PDF from Word or WPS.</p>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-question">Does it handle Chinese documents?</h3>
+            <p class="faq-answer">Yes. The tool embeds a Chinese font subset covering commonly used characters, so Chinese text renders as selectable text in the PDF. Rare characters may not display; you will see a warning before the PDF is generated.</p>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-question">Are my Word files uploaded to a server?</h3>
+            <p class="faq-answer">No. Reading the .docx file and generating the PDF happen entirely in your browser. Your documents never leave your device.</p>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-question">Which Word files are supported?</h3>
+            <p class="faq-answer">Modern .docx files (Word 2007 and later) are supported. The older .doc format is not supported — open it in Word or WPS and save it as .docx first.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footerPromise">🔒 Privacy Promise: All files are processed locally in your browser and never leave your device.</span>
+      <span data-i18n="footerNote">Pure static site · Zero uploads · Zero tracking</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="assets/i18n.js"></script>
+  <script src="assets/main.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var FONT_URL = "assets/fonts/NotoSansSC-subset.ttf";
+      var FONT_NAME = "NotoSansSC";
+      var CJK_RE = /[㐀-䶿一-鿿豈-﫿ﬀ-￯]/;
+      var DOCX_TYPE = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+
+      var dropzone = document.getElementById("dropzone");
+      var fileInput = document.getElementById("fileInput");
+      var browseBtn = document.getElementById("browseBtn");
+      var fileSummary = document.getElementById("fileSummary");
+      var fileNameEl = document.getElementById("fileName");
+      var fileMetaEl = document.getElementById("fileMeta");
+      var clearBtn = document.getElementById("clearBtn");
+      var optPageSize = document.getElementById("optPageSize");
+      var processBtn = document.getElementById("processBtn");
+      var progress = PDFTools.createProgressUI(
+        document.getElementById("progressWrap"),
+        document.getElementById("progressFill"),
+        document.getElementById("progressText"),
+        document.getElementById("progressPct")
+      );
+      var errorBox = document.getElementById("errorBox");
+      var warnBox = document.getElementById("warnBox");
+      var resultBox = document.getElementById("resultBox");
+      var resultMeta = document.getElementById("resultMeta");
+      var downloadBtn = document.getElementById("downloadBtn");
+
+      var currentFile = null;
+      var currentBuffer = null;
+      var outputBlob = null;
+      var outputFilename = "converted.pdf";
+      var fontB64 = null;
+      var fontRanges = null;
+
+      // Parse the cmap table of the embedded subset font (format 4 / 12) so the
+      // missing-glyph check below tests the font itself, not the browser's
+      // fallback fonts (document.fonts.check() reports true for any char the
+      // system can render, which defeats the check).
+      function parseCmapRanges(buf) {
+        try {
+          var dv = new DataView(buf);
+          var numTables = dv.getUint16(4);
+          var cmapOff = -1;
+          for (var i = 0; i < numTables; i++) {
+            var rec = 12 + i * 16;
+            var tag = String.fromCharCode(dv.getUint8(rec), dv.getUint8(rec + 1), dv.getUint8(rec + 2), dv.getUint8(rec + 3));
+            if (tag === "cmap") { cmapOff = dv.getUint32(rec + 8); break; }
+          }
+          if (cmapOff < 0) return [];
+          var n = dv.getUint16(cmapOff + 2);
+          var best4 = -1, best12 = -1;
+          for (var j = 0; j < n; j++) {
+            var er = cmapOff + 4 + j * 8;
+            var subOff = cmapOff + dv.getUint32(er + 4);
+            var fmt = dv.getUint16(subOff);
+            if (fmt === 4 && best4 < 0) best4 = subOff;
+            if (fmt === 12 && best12 < 0) best12 = subOff;
+          }
+          var ranges = [];
+          if (best4 >= 0) {
+            var segCount = dv.getUint16(best4 + 6) / 2;
+            var endBase = best4 + 14;
+            var startBase = endBase + segCount * 2 + 2;
+            for (var s = 0; s < segCount; s++) {
+              var end = dv.getUint16(endBase + s * 2);
+              var start = dv.getUint16(startBase + s * 2);
+              if (end === 0xFFFF && start === 0xFFFF) continue;
+              ranges.push([start, end]);
+            }
+          }
+          if (best12 >= 0) {
+            var nGroups = dv.getUint32(best12 + 12);
+            for (var g = 0; g < nGroups; g++) {
+              var gr = best12 + 16 + g * 12;
+              ranges.push([dv.getUint32(gr), dv.getUint32(gr + 4)]);
+            }
+          }
+          return ranges;
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function isCharCovered(codePoint) {
+        var ranges = fontRanges || [];
+        var lo = 0, hi = ranges.length - 1;
+        while (lo <= hi) {
+          var mid = (lo + hi) >> 1;
+          if (codePoint < ranges[mid][0]) hi = mid - 1;
+          else if (codePoint > ranges[mid][1]) lo = mid + 1;
+          else return true;
+        }
+        return false;
+      }
+
+      function findMissingGlyphs(text) {
+        if (!fontRanges || !fontRanges.length) return [];
+        var missing = [];
+        var seen = {};
+        for (const ch of text) {
+          if (seen[ch] || ch.trim() === "") continue;
+          seen[ch] = true;
+          if (!isCharCovered(ch.codePointAt(0))) missing.push(ch);
+        }
+        return missing;
+      }
+
+      function hasCJK(s) { return CJK_RE.test(s || ""); }
+
+      function isDocx(file) {
+        if (!file) return false;
+        var name = (file.name || "").toLowerCase();
+        return name.endsWith(".docx") || file.type === DOCX_TYPE;
+      }
+
+      function resetOutput() {
+        outputBlob = null;
+        PDFTools.hideEl(errorBox);
+        PDFTools.hideEl(warnBox);
+        PDFTools.hideEl(resultBox);
+        progress.hide();
+      }
+
+      function clearSelection() {
+        currentFile = null;
+        currentBuffer = null;
+        PDFTools.hideEl(fileSummary);
+        processBtn.disabled = true;
+        resetOutput();
+      }
+
+      PDFTools.setupDropzone({
+        dropzone: dropzone,
+        input: fileInput,
+        browseBtn: browseBtn,
+        multiple: false,
+        acceptType: "docx",
+        onError: function (msg) {
+          resetOutput();
+          PDFTools.showAlert(errorBox, msg);
+        },
+        onFiles: async function (files) {
+          resetOutput();
+          var file = files[0];
+          if (!isDocx(file)) {
+            PDFTools.showAlert(errorBox, "Please select a valid Word file (.docx).");
+            return;
+          }
+          try {
+            currentBuffer = await PDFTools.readFileAsArrayBuffer(file);
+            currentFile = file;
+            fileNameEl.textContent = file.name;
+            fileMetaEl.textContent = "DOCX · " + PDFTools.formatBytes(file.size);
+            PDFTools.showEl(fileSummary);
+            processBtn.disabled = false;
+          } catch (err) {
+            clearSelection();
+            PDFTools.showAlert(errorBox, "Could not read this file. Please try again.");
+          }
+        }
+      });
+
+      clearBtn.addEventListener("click", clearSelection);
+
+      function base64FromBuffer(buf) {
+        var bytes = new Uint8Array(buf);
+        var bin = "";
+        for (var i = 0; i < bytes.length; i += 32768) {
+          bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768));
+        }
+        return btoa(bin);
+      }
+
+      async function ensureFont(pdf) {
+        if (!fontB64) {
+          var res = await fetch(FONT_URL);
+          if (!res.ok) throw new Error("font-load-failed");
+          var buf = await res.arrayBuffer();
+          fontB64 = base64FromBuffer(buf);
+          fontRanges = parseCmapRanges(buf);
+        }
+        pdf.addFileToVFS("NotoSansSC-subset.ttf", fontB64);
+        pdf.addFont("NotoSansSC-subset.ttf", FONT_NAME, "normal");
+      }
+
+      function collectRuns(node, bold, italic, out) {
+        for (var i = 0; i < node.childNodes.length; i++) {
+          var c = node.childNodes[i];
+          if (c.nodeType === 3) {
+            if (c.nodeValue) {
+              out.push({ text: c.nodeValue, bold: bold, italic: italic, cjk: hasCJK(c.nodeValue) });
+            }
+          } else if (c.nodeType === 1) {
+            var tag = c.tagName.toLowerCase();
+            if (tag === "br") {
+              out.push({ text: "\n", bold: bold, italic: italic, cjk: false });
+            } else if (tag === "strong" || tag === "b") {
+              collectRuns(c, true, italic, out);
+            } else if (tag === "em" || tag === "i") {
+              collectRuns(c, bold, true, out);
+            } else if (tag === "img") {
+              out.push({ img: c.getAttribute("src") || "" });
+            } else {
+              collectRuns(c, bold, italic, out);
+            }
+          }
+        }
+        return out;
+      }
+
+      function tokenize(run) {
+        if (run.img) return [];
+        if (run.text === "\n") return [{ br: true }];
+        var out = [];
+        if (run.cjk) {
+          for (var i = 0; i < run.text.length; i++) {
+            out.push({ text: run.text[i], bold: run.bold, italic: run.italic, cjk: true });
+          }
+        } else {
+          var parts = run.text.split(/(\s+)/);
+          for (var j = 0; j < parts.length; j++) {
+            var p = parts[j];
+            if (!p) continue;
+            if (/^\s+$/.test(p)) {
+              if (out.length) out[out.length - 1].text += p;
+            } else {
+              out.push({ text: p, bold: run.bold, italic: run.italic, cjk: false });
+            }
+          }
+        }
+        return out;
+      }
+
+      async function buildPdf(html, pageSize, onProgress) {
+        var pdf = new window.jspdf.jsPDF({ unit: "pt", format: pageSize });
+        await ensureFont(pdf);
+        var body = new DOMParser().parseFromString(html, "text/html").body;
+        var missing = findMissingGlyphs(body.textContent || "");
+
+        var pageW = pdf.internal.pageSize.getWidth();
+        var pageH = pdf.internal.pageSize.getHeight();
+        var ML = 56, MT = 64, MB = 64;
+        var CW = pageW - ML - 56;
+        var y = MT;
+        var blocksDone = 0;
+        var totalBlocks = 0;
+        for (var bi = 0; bi < body.childNodes.length; bi++) {
+          if (body.childNodes[bi].nodeType === 1) totalBlocks++;
+        }
+
+        function newPage() { pdf.addPage(); y = MT; }
+        function need(h) { if (y + h > pageH - MB) newPage(); }
+
+        function setRunFont(run, forceBold) {
+          if (run.cjk) {
+            pdf.setFont(FONT_NAME, "normal");
+          } else {
+            var bold = forceBold || run.bold;
+            pdf.setFont("helvetica", bold ? (run.italic ? "bolditalic" : "bold") : (run.italic ? "italic" : "normal"));
+          }
+        }
+
+        function drawRuns(runs, size, opts) {
+          opts = opts || {};
+          var indent = opts.indent || 0;
+          var spaceBefore = opts.spaceBefore || 0;
+          var spaceAfter = opts.spaceAfter || 0;
+          var forceBold = !!opts.bold;
+          if (spaceBefore) y += spaceBefore;
+          var lh = size * 1.45;
+          var words = [];
+          runs.forEach(function (r) { words = words.concat(tokenize(r)); });
+          while (words.length && !words[0].br && /^\s+$/.test(words[0].text || "")) words.shift();
+          if (!words.length) { y += lh * 0.5; return; }
+          var line = [], lineW = 0;
+          function measure(w) {
+            setRunFont(w, forceBold);
+            pdf.setFontSize(size);
+            return pdf.getTextWidth(w.text);
+          }
+          function flush() {
+            if (!line.length) return;
+            need(lh);
+            var x = ML + indent;
+            for (var k = 0; k < line.length; k++) {
+              var w = line[k];
+              setRunFont(w, forceBold);
+              pdf.setFontSize(size);
+              pdf.text(w.text, x, y);
+              x += w.w;
+            }
+            y += lh;
+            line = [];
+            lineW = 0;
+          }
+          for (var i = 0; i < words.length; i++) {
+            var w = words[i];
+            if (w.br) { flush(); continue; }
+            if ((w.text || "").trim() === "" && line.length === 0) continue;
+            w.w = measure(w);
+            var avail = CW - indent;
+            if (lineW + w.w > avail && line.length > 0) flush();
+            if (w.w > avail) {
+              var chunk = "";
+              for (var c = 0; c < w.text.length; c++) {
+                var ch = w.text[c];
+                setRunFont(w, forceBold);
+                pdf.setFontSize(size);
+                if (pdf.getTextWidth(chunk + ch) > avail && chunk !== "") {
+                  var cw0 = pdf.getTextWidth(chunk);
+                  line.push({ text: chunk, bold: w.bold, italic: w.italic, cjk: w.cjk, w: cw0 });
+                  lineW += cw0;
+                  flush();
+                  chunk = ch;
+                } else {
+                  chunk += ch;
+                }
+              }
+              if (chunk !== "") {
+                setRunFont(w, forceBold);
+                pdf.setFontSize(size);
+                var cw1 = pdf.getTextWidth(chunk);
+                line.push({ text: chunk, bold: w.bold, italic: w.italic, cjk: w.cjk, w: cw1 });
+                lineW += cw1;
+              }
+              continue;
+            }
+            line.push(w);
+            lineW += w.w;
+          }
+          flush();
+          if (spaceAfter) y += spaceAfter;
+        }
+
+        function walkList(listEl, depth) {
+          var isOl = listEl.tagName.toLowerCase() === "ol";
+          var items = listEl.children;
+          var num = 0;
+          for (var i = 0; i < items.length; i++) {
+            var li = items[i];
+            if (li.tagName.toLowerCase() !== "li") continue;
+            num++;
+            var marker = isOl ? (num + ". ") : "• ";
+            var indent = 18 + depth * 18;
+            var runs = [{ text: marker, bold: false, italic: false, cjk: false }];
+            for (var j = 0; j < li.childNodes.length; j++) {
+              var c = li.childNodes[j];
+              if (c.nodeType === 1 && (c.tagName.toLowerCase() === "ul" || c.tagName.toLowerCase() === "ol")) continue;
+              collectRuns(c, false, false, runs);
+            }
+            drawRuns(runs, 11, { indent: indent, spaceAfter: 3 });
+            for (var k = 0; k < li.childNodes.length; k++) {
+              var cc = li.childNodes[k];
+              if (cc.nodeType === 1 && (cc.tagName.toLowerCase() === "ul" || cc.tagName.toLowerCase() === "ol")) {
+                walkList(cc, depth + 1);
+              }
+            }
+          }
+        }
+
+        function walkTable(tableEl) {
+          var rows = tableEl.querySelectorAll("tr");
+          for (var ri = 0; ri < rows.length; ri++) {
+            var cells = rows[ri].querySelectorAll("td, th");
+            var parts = [];
+            for (var ci = 0; ci < cells.length; ci++) {
+              parts.push(cells[ci].textContent.replace(/\s+/g, " ").trim());
+            }
+            var line = parts.join("  |  ");
+            if (!line) continue;
+            drawRuns([{ text: line, bold: ri === 0, italic: false, cjk: hasCJK(line) }], 11, { spaceAfter: 2 });
+          }
+          y += 6;
+        }
+
+        async function drawImage(imgEl) {
+          var src = imgEl.getAttribute("src");
+          if (!src || src.indexOf("data:") !== 0) return;
+          var img = new Image();
+          await new Promise(function (res) { img.onload = res; img.onerror = res; img.src = src; });
+          if (!img.naturalWidth || !img.naturalHeight) return;
+          var maxH = pageH - MT - MB;
+          var w = Math.min(CW, img.naturalWidth);
+          var h = w * img.naturalHeight / img.naturalWidth;
+          if (h > maxH) { var s = maxH / h; w *= s; h *= s; }
+          need(h + 6);
+          var fmt = src.indexOf("data:image/png") === 0 ? "PNG" : "JPEG";
+          try {
+            pdf.addImage(src, fmt, ML, y, w, h);
+            y += h + 6;
+          } catch (e) {
+            /* unsupported image format: skip */
+          }
+        }
+
+        async function walkChildren(parent, depth) {
+          var nodes = parent.childNodes;
+          for (var i = 0; i < nodes.length; i++) {
+            var n = nodes[i];
+            if (n.nodeType !== 1) continue;
+            var tag = n.tagName.toLowerCase();
+            if (/^h[1-6]$/.test(tag)) {
+              var lvl = parseInt(tag[1], 10);
+              var size = [20, 17, 15, 13, 12, 11][lvl - 1];
+              drawRuns(collectRuns(n, false, false, []), size, { spaceBefore: 14, spaceAfter: 6, bold: true });
+            } else if (tag === "p") {
+              var imgs = n.querySelectorAll("img");
+              if (imgs.length > 0 && !n.textContent.trim()) {
+                for (var im = 0; im < imgs.length; im++) await drawImage(imgs[im]);
+              } else {
+                var pruns = collectRuns(n, false, false, []);
+                var hasText = pruns.some(function (r) { return r.text && r.text.trim(); });
+                if (!hasText) {
+                  y += 6;
+                } else {
+                  drawRuns(pruns, 11, { spaceAfter: 6 });
+                }
+              }
+            } else if (tag === "ul" || tag === "ol") {
+              walkList(n, depth);
+            } else if (tag === "table") {
+              walkTable(n);
+            } else if (tag === "img") {
+              await drawImage(n);
+            } else if (tag === "div" || tag === "section" || tag === "blockquote" || tag === "article") {
+              await walkChildren(n, depth);
+            } else {
+              var runs = collectRuns(n, false, false, []);
+              if (runs.some(function (r) { return r.text && r.text.trim(); })) {
+                drawRuns(runs, 11, { spaceAfter: 6 });
+              }
+            }
+            blocksDone++;
+            if (onProgress && totalBlocks > 0) onProgress(blocksDone / totalBlocks);
+          }
+        }
+
+        await walkChildren(body, 0);
+        return { pdf: pdf, missing: missing };
+      }
+
+      processBtn.addEventListener("click", async function () {
+        if (!currentBuffer || !currentFile) return;
+        if (!window.mammoth || !window.jspdf) {
+          PDFTools.showAlert(errorBox, "Required libraries failed to load. Check your connection and refresh the page.");
+          return;
+        }
+
+        resetOutput();
+        processBtn.disabled = true;
+
+        try {
+          progress.show(5, "Reading Word document...");
+          await PDFTools.yieldToUI();
+
+          var result = await window.mammoth.convertToHtml(
+            { arrayBuffer: currentBuffer },
+            {
+              convertImage: window.mammoth.images.imgElement(function (image) {
+                return image.read("base64").then(function (b64) {
+                  return { src: "data:" + image.contentType + ";base64," + b64 };
+                });
+              })
+            }
+          );
+          var html = result.value || "";
+          var checkDoc = new DOMParser().parseFromString(html, "text/html");
+          if (!(checkDoc.body.textContent || "").trim()) {
+            progress.hide();
+            PDFTools.showAlert(errorBox, "No readable text found in this document.");
+            processBtn.disabled = false;
+            return;
+          }
+
+          progress.show(18, "Loading Chinese font...");
+          await PDFTools.yieldToUI();
+
+          var built = await buildPdf(html, optPageSize.value, function (frac) {
+            progress.show(30 + Math.round(frac * 60), "Building PDF...");
+          });
+
+          if (built.missing.length > 0) {
+            PDFTools.showAlert(warnBox, "Note: " + built.missing.length + " rare character(s) may not display correctly in the PDF.");
+          }
+
+          outputBlob = built.pdf.output("blob");
+          outputFilename = PDFTools.stripExtension(currentFile.name) + ".pdf";
+
+          progress.show(100, "Done!");
+          resultMeta.textContent = "Converted to PDF · " + built.pdf.getNumberOfPages() + " page(s) · " + PDFTools.formatBytes(outputBlob.size);
+          PDFTools.showEl(resultBox);
+        } catch (err) {
+          progress.hide();
+          if (err && err.message === "font-load-failed") {
+            PDFTools.showAlert(errorBox, "Could not load the Chinese font. Check your connection and try again.");
+          } else {
+            PDFTools.showAlert(errorBox, "Could not read this Word file. It may be corrupted or not a valid .docx.");
+          }
+        } finally {
+          processBtn.disabled = false;
+        }
+      });
+
+      downloadBtn.addEventListener("click", function () {
+        if (outputBlob) {
+          PDFTools.triggerDownload(outputBlob, outputFilename);
+        }
+      });
+    })();
+  </script>
+  <script>
+    // Take a break while converting: click to expand (game loads on first click), hover to play, move away to pause, tap to start on mobile
+    (function () {
+      var toggle = document.getElementById("gameBreakToggle");
+      var wrap = document.getElementById("gameFrameWrap");
+      var frame = document.getElementById("breakoutFrame");
+      var cover = document.getElementById("gameCover");
+      var loaded = false;
+      function fit() {
+        try {
+          var doc = frame.contentDocument;
+          if (doc) frame.style.height = doc.documentElement.scrollHeight + "px";
+        } catch (e) {}
+      }
+      toggle.addEventListener("click", function () {
+        var isHidden = wrap.classList.toggle("hidden");
+        toggle.setAttribute("aria-expanded", String(!isHidden));
+        toggle.setAttribute("data-i18n", isHidden ? "gameBreakExpand" : "gameBreakCollapse");
+        toggle.textContent = window.PDFToolsI18n ? PDFToolsI18n.t(toggle.getAttribute("data-i18n")) : (isHidden ? "🎮 Converting? Take a Break" : "🎮 Hide Game");
+        if (!isHidden && !loaded) {
+          loaded = true;
+          frame.addEventListener("load", function () { fit(); setTimeout(fit, 400); });
+          frame.src = frame.getAttribute("data-src");
+        }
+        if (!isHidden) setTimeout(fit, 100);
+      });
+      window.addEventListener("resize", fit);
+      wrap.addEventListener("mouseenter", function () { wrap.classList.add("playing"); });
+      wrap.addEventListener("mouseleave", function () { wrap.classList.remove("playing"); });
+      wrap.addEventListener("click", function () { wrap.classList.add("playing"); });
+      if (("ontouchstart" in window) || navigator.maxTouchPoints > 0) {
+        cover.querySelector("span").textContent = "🎮 Tap to play";
+      }
+    })();
+  </script>
+</body>
+</html>
