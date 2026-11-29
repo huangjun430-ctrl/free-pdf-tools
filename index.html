@@ -148,10 +148,10 @@
       </style>
       <section class="game-section" aria-label="Breakout Game">
         <h2 class="game-heading">🎮 Take a Break · Cyber Neon Breakout</h2>
-        <p class="game-sub">Hover to play, no click needed · Move away to auto-pause · On mobile, tap START</p>
+        <p class="game-sub">Hover to play, no click needed · Move away to auto-pause · On mobile, tap the game to play</p>
         <div class="game-frame-wrap" id="gameFrameWrap">
           <iframe id="breakoutFrame" src="breakout.html" title="Cyber Neon Breakout" loading="lazy" scrolling="no"></iframe>
-          <div class="game-cover"><span>🎮 Hover to play</span></div>
+          <div class="game-cover" id="gameCover"><span>🎮 Hover to play</span></div>
         </div>
       </section>
 
@@ -208,6 +208,10 @@
     (function () {
       var wrap = document.getElementById("gameFrameWrap");
       var frame = document.getElementById("breakoutFrame");
+      var cover = document.getElementById("gameCover");
+      // Touch screens have no hover: show "Tap to play" and start on tap
+      var isTouch = ("ontouchstart" in window) || navigator.maxTouchPoints > 0;
+      if (isTouch) { cover.querySelector("span").textContent = "🎮 Tap to play"; }
       function fit() {
         try {
           var doc = frame.contentDocument;
@@ -218,6 +222,8 @@
       window.addEventListener("resize", fit);
       wrap.addEventListener("mouseenter", function () { wrap.classList.add("playing"); });
       wrap.addEventListener("mouseleave", function () { wrap.classList.remove("playing"); });
+      // Touch screens have no hover: tapping the cover starts the game
+      wrap.addEventListener("click", function () { wrap.classList.add("playing"); });
     })();
   </script>
 </body>
