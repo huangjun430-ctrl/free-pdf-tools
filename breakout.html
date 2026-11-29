@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>赛博霓虹弹球打砖块 · CYBER NEON BREAKOUT</title>
+  <style>
+    :root {
+      --bg-deep: #05060f;
+      --bg-panel: rgba(10, 14, 32, 0.86);
+      --cyan: #00f5ff;
+      --magenta: #ff2a85;
+      --purple: #b829ff;
+      --lime: #39ff14;
+      --amber: #ffbe0b;
+      --text-main: #e8f7ff;
+      --text-dim: #7c93b6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(184, 41, 255, 0.16), transparent 42%),
+        radial-gradient(circle at 80% 20%, rgba(0, 245, 255, 0.15), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(255, 42, 133, 0.12), transparent 50%),
+        var(--bg-deep);
+      color: var(--text-main);
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 860px) 310px;
+      gap: 18px;
+      width: 100%;
+      max-width: 1190px;
+      align-items: start;
+    }
+
+    @media (max-width: 1100px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+        max-width: 860px;
+      }
+    }
+
+    .stage-card {
+      position: relative;
+      background: var(--bg-panel);
+      border: 1px solid rgba(0, 245, 255, 0.35);
+      border-radius: 16px;
+      box-shadow:
+        0 0 28px rgba(0, 245, 255, 0.14),
+        inset 0 0 24px rgba(184, 41, 255, 0.08);
+      padding: 14px;
+      backdrop-filter: blur(12px);
+    }
+
+    .hud-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .hud-item {
+      background: rgba(6, 10, 24, 0.85);
+      border: 1px solid rgba(0, 245, 255, 0.22);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hud-label {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 2px;
+    }
+
+    .hud-value {
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--cyan);
+      text-shadow: 0 0 10px rgba(0, 245, 255, 0.55);
+    }
+
+    .hud-value.combo-hot {
+      color: var(--amber);
+      text-shadow: 0 0 14px rgba(255, 190, 11, 0.8);
+    }
+
+    .hud-value.lives {
+      color: var(--magenta);
+      text-shadow: 0 0 12px rgba(255, 42, 133, 0.65);
+    }
+
+    .combo-meter-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .combo-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--amber), var(--magenta));
+      box-shadow: 0 0 8px var(--amber);
+      transition: width 0.06s linear;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 42, 133, 0.35);
+      box-shadow: 0 0 22px rgba(255, 42, 133, 0.14);
+      background: #04050c;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: none;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(9, 13, 30, 0.84), rgba(3, 5, 14, 0.94));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      z-index: 10;
+      transition: opacity 0.22s ease;
+    }
+
+    .overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .glitch-title {
+      font-size: clamp(28px, 4.2vw, 44px);
+      font-weight: 900;
+      letter-spacing: 3px;
+      background: linear-gradient(90deg, var(--cyan), #ffffff, var(--magenta));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 16px rgba(0, 245, 255, 0.55));
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-dim);
+      font-size: 14px;
+      max-width: 520px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .feature-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .badge {
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 245, 255, 0.4);
+      background: rgba(0, 245, 255, 0.08);
+      color: var(--cyan);
+    }
+
+    .badge.pink {
+      border-color: rgba(255, 42, 133, 0.45);
+      background: rgba(255, 42, 133, 0.1);
+      color: #ff7ab8;
+    }
+
+    .badge.lime {
+      border-color: rgba(57, 255, 20, 0.45);
+      background: rgba(57, 255, 20, 0.09);
+      color: #7dff66;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 1.2px;
+      padding: 11px 26px;
+      border-radius: 10px;
+      border: 1px solid var(--cyan);
+      background: linear-gradient(135deg, rgba(0, 245, 255, 0.22), rgba(184, 41, 255, 0.24));
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(0, 245, 255, 0.35);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 26px rgba(0, 245, 255, 0.65);
+      background: linear-gradient(135deg, rgba(0, 245, 255, 0.36), rgba(255, 42, 133, 0.36));
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button.secondary {
+      border-color: rgba(124, 147, 182, 0.45);
+      background: rgba(15, 22, 44, 0.8);
+      box-shadow: none;
+      font-size: 13px;
+      padding: 8px 14px;
+    }
+
+    button.secondary:hover {
+      border-color: var(--magenta);
+      box-shadow: 0 0 14px rgba(255, 42, 133, 0.35);
+    }
+
+    .score-submit-box {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(8, 13, 30, 0.9);
+      border: 1px solid rgba(255, 190, 11, 0.45);
+    }
+
+    .score-submit-box.visible {
+      display: flex;
+    }
+
+    .score-submit-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .callsign-input {
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      width: 150px;
+      text-align: center;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .toolbar-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    #statusBannerText {
+      flex: 1 1 320px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      line-height: 1.45;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Side Panel: Leaderboard & Guide */
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-box {
+      background: var(--bg-panel);
+      border: 1px solid rgba(184, 41, 255, 0.35);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 0 24px rgba(184, 41, 255, 0.12);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--cyan);
+      text-shadow: 0 0 8px rgba(0, 245, 255, 0.45);
+    }
+
+    .leaderboard-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 330px;
+      overflow-y: auto;
+    }
+
+    .lb-row {
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(5, 9, 22, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 13px;
+    }
+
+    .lb-row.top-1 {
+      border-color: rgba(255, 190, 11, 0.55);
+      background: linear-gradient(90deg, rgba(255, 190, 11, 0.14), rgba(5, 9, 22, 0.8));
+    }
+
+    .lb-row.top-2 {
+      border-color: rgba(0, 245, 255, 0.4);
+    }
+
+    .lb-row.top-3 {
+      border-color: rgba(255, 42, 133, 0.4);
+    }
+
+    .lb-rank {
+      font-weight: 900;
+      color: var(--text-dim);
+      text-align: center;
+    }
+
+    .lb-row.top-1 .lb-rank { color: var(--amber); }
+    .lb-row.top-2 .lb-rank { color: var(--cyan); }
+    .lb-row.top-3 .lb-rank { color: var(--magenta); }
+
+    .lb-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .lb-name {
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lb-sub {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .lb-score {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--cyan);
+    }
+
+    .empty-lb {
+      color: var(--text-dim);
+      font-size: 13px;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .legend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 12.5px;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+
+    .legend-item strong {
+      color: var(--text-main);
+    }
+
+    .pill-cyan { color: var(--cyan); font-weight: 700; }
+    .pill-lime { color: var(--lime); font-weight: 700; }
+    .pill-amber { color: var(--amber); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Main Stage -->
+    <div class="stage-card">
+      <div class="hud-bar">
+        <div class="hud-item">
+          <span class="hud-label">SCORE 得分</span>
+          <span class="hud-value" id="hudScore">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">COMBO 连击倍数</span>
+          <span class="hud-value" id="hudCombo">x1</span>
+          <div class="combo-meter-track">
+            <div class="combo-meter-fill" id="comboMeterFill"></div>
+          </div>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">HIGH 最高纪录</span>
+          <span class="hud-value" id="hudBest">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">STAGE 关卡</span>
+          <span class="hud-value" id="hudLevel">1</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">CORES 能量核</span>
+          <span class="hud-value lives" id="hudLives">♥♥♥</span>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+        <div class="overlay" id="gameOverlay">
+          <div class="glitch-title" id="overlayTitle">赛博霓虹弹球</div>
+          <p class="subtitle" id="overlayDesc">
+            把鼠标移进来就开玩，球自动发射；移动鼠标操控霓虹挡板，移开自动暂停。<br />
+            也可以按 <strong>← / → / A / D</strong> 移动、<strong>空格键</strong>发射。连续击碎砖块叠加最高 <strong>x8 连击倍率</strong>，接住掉落胶囊解锁超能武装！
+          </p>
+
+          <div class="feature-badges" id="overlayBadges">
+            <span class="badge">⚡ 三球分裂道具</span>
+            <span class="badge lime">⇔ 加长挡板道具</span>
+            <span class="badge pink">🔥 动态连击音阶 + 粒子爆破</span>
+          </div>
+
+          <div class="score-submit-box" id="scoreSubmitBox">
+            <div style="font-size:13px;color:#ffbe0b;font-weight:700;" id="finalStatsText">
+              本局得分：0 · 最高连击：x1
+            </div>
+            <div class="score-submit-row">
+              <input
+                type="text"
+                id="playerNameInput"
+                class="callsign-input"
+                maxlength="12"
+                placeholder="输入代号"
+                value="NEON-ACE"
+              />
+              <button type="button" id="saveScoreBtn" style="padding:8px 16px;font-size:13px;">写入排行榜</button>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="startBtn">启动霓虹矩阵 (START)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar-bottom">
+        <span id="statusBannerText">操作：鼠标 / 触控跟随 · 方向键移动 · 空格发射 · P 暂停</span>
+        <div class="toolbar-controls">
+          <button type="button" class="secondary" id="stressTestBtn">🧪 碰撞防卡死自检</button>
+          <button type="button" class="secondary" id="pauseBtn">暂停 (P)</button>
+          <button type="button" class="secondary" id="muteBtn">🔊 合成音效: 开</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Leaderboard & Intel -->
+    <aside class="side-panel">
+      <div class="panel-box">
+        <div class="panel-header">
+          <span class="panel-title">🏆 本地最高分排行榜</span>
+          <button type="button" class="secondary" id="clearLbBtn" style="padding:4px 9px;font-size:11px;">清空</button>
+        </div>
+        <ul class="leaderboard-list" id="leaderboardList"></ul>
+      </div>
+
+      <div class="panel-box">
+        <div class="panel-header">
+          <span class="panel-title">⚡ 赛博武装与机制</span>
+        </div>
+        <div class="legend-list">
+          <div class="legend-item">
+            <span class="pill-cyan">【三球分裂 MULTI×3】</span><br />
+            青色胶囊：立即将场上所有能量球一分为三，扇形散射清屏！
+          </div>
+          <div class="legend-item">
+            <span class="pill-lime">【加长挡板 WIDE-PAD】</span><br />
+            莹绿胶囊：霓虹挡板宽度扩展至 <strong>165%</strong>，持续 12 秒（可叠加刷新）。
+          </div>
+          <div class="legend-item">
+            <span class="pill-amber">【连击倍数系统 COMBO】</span><br />
+            每次命中砖块充能连击槽，连击越高得分倍率越高（最高 <strong>x8</strong>），合成器音阶随连击实时升调！
+          </div>
+          <div class="legend-item">
+            <strong>【装甲砖块】</strong> 银紫重装砖块需多次轰击，击破爆出双倍霓虹粒子与更高道具掉率。
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      // =========================================================================
+      // 1. 纯代码 Web Audio API 赛博合成音效引擎 (零外部音频文件)
+      // =========================================================================
+      class CyberAudioEngine {
+        constructor() {
+          this.ctx = null;
+          this.muted = false;
+          this.masterGain = null;
+          // 赛博五声音阶频率表，用于连击升调音效
+          this.comboScale = [
+            261.63, 293.66, 329.63, 392.00, 440.00,
+            523.25, 587.33, 659.25, 783.99, 880.00,
+            1046.50, 1174.66, 1318.51
+          ];
+        }
+
+        ensureContext() {
+          if (this.muted) return false;
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return false;
+            this.ctx = new AudioCtx();
+            this.masterGain = this.ctx.createGain();
+            this.masterGain.gain.value = 0.32;
+            this.masterGain.connect(this.ctx.destination);
+          }
+          if (this.ctx.state === "suspended") {
+            this.ctx.resume().catch(() => {});
+          }
+          return true;
+        }
+
+        toggleMute() {
+          this.muted = !this.muted;
+          if (this.masterGain && this.ctx) {
+            this.masterGain.gain.setValueAtTime(this.muted ? 0 : 0.32, this.ctx.currentTime);
+          }
+          return this.muted;
+        }
+
+        playTone({ freq = 440, endFreq = null, type = "sine", duration = 0.12, gain = 0.35, delay = 0 }) {
+          if (!this.ensureContext()) return;
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const env = this.ctx.createGain();
+
+          osc.type = type;
+          osc.frequency.setValueAtTime(Math.max(20, freq), now);
+          if (endFreq !== null) {
+            osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
+          }
+
+          env.gain.setValueAtTime(0.0001, now);
+          env.gain.linearRampToValueAtTime(gain, now + 0.008);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(env);
+          env.connect(this.masterGain);
+
+          osc.start(now);
+          osc.stop(now + duration + 0.015);
+        }
+
+        playNoiseBurst({ duration = 0.14, gain = 0.22, filterFreq = 1600 }) {
+          if (!this.ensureContext()) return;
+          const now = this.ctx.currentTime;
+          const sampleCount = Math.max(1, Math.floor(this.ctx.sampleRate * duration));
+          const buffer = this.ctx.createBuffer(1, sampleCount, this.ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < sampleCount; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / sampleCount, 1.6);
+          }
+
+          const src = this.ctx.createBufferSource();
+          src.buffer = buffer;
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.setValueAtTime(filterFreq, now);
+          filter.Q.value = 1.4;
+
+          const env = this.ctx.createGain();
+          env.gain.setValueAtTime(gain, now);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          src.connect(filter);
+          filter.connect(env);
+          env.connect(this.masterGain);
+          src.start(now);
+        }
+
+        launch() {
+          this.playTone({ freq: 220, endFreq: 760, type: "sawtooth", duration: 0.18, gain: 0.28 });
+          this.playTone({ freq: 440, endFreq: 1120, type: "triangle", duration: 0.16, gain: 0.22, delay: 0.03 });
+        }
+
+        wallHit() {
+          this.playTone({ freq: 320, endFreq: 210, type: "triangle", duration: 0.055, gain: 0.18 });
+        }
+
+        paddleHit(offsetNorm = 0) {
+          const base = 190 + Math.abs(offsetNorm) * 90;
+          this.playTone({ freq: base, endFreq: base * 1.65, type: "square", duration: 0.09, gain: 0.24 });
+          this.playTone({ freq: base * 0.5, endFreq: 85, type: "sine", duration: 0.11, gain: 0.3 });
+        }
+
+        brickArmorHit(combo = 1) {
+          const idx = Math.min(this.comboScale.length - 1, Math.max(0, combo - 1));
+          const f = this.comboScale[idx] * 0.75;
+          this.playTone({ freq: f, endFreq: f * 0.85, type: "square", duration: 0.075, gain: 0.22 });
+        }
+
+        brickBreak(combo = 1) {
+          const idx = Math.min(this.comboScale.length - 1, Math.max(0, combo - 1));
+          const root = this.comboScale[idx];
+          this.playTone({ freq: root, endFreq: root * 1.45, type: "sawtooth", duration: 0.13, gain: 0.26 });
+          this.playTone({ freq: root * 1.5, endFreq: root * 2.0, type: "triangle", duration: 0.16, gain: 0.2, delay: 0.02 });
+          this.playNoiseBurst({ duration: 0.11, gain: 0.18, filterFreq: 1200 + idx * 180 });
+        }
+
+        powerupMultiBall() {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((n, i) => {
+            this.playTone({ freq: n, endFreq: n * 1.12, type: "triangle", duration: 0.11, gain: 0.26, delay: i * 0.045 });
+          });
+        }
+
+        powerupWidePaddle() {
+          const notes = [329.63, 440, 554.37, 659.25];
+          notes.forEach((n, i) => {
+            this.playTone({ freq: n, endFreq: n * 1.08, type: "sawtooth", duration: 0.12, gain: 0.22, delay: i * 0.05 });
+          });
+        }
+
+        loseLife() {
+          this.playTone({ freq: 300, endFreq: 65, type: "sawtooth", duration: 0.38, gain: 0.35 });
+          this.playTone({ freq: 210, endFreq: 48, type: "square", duration: 0.42, gain: 0.24, delay: 0.05 });
+          this.playNoiseBurst({ duration: 0.25, gain: 0.22, filterFreq: 480 });
+        }
+
+        stageClear() {
+          const notes = [440, 554.37, 659.25, 880, 1108.73, 1318.51];
+          notes.forEach((n, i) => {
+            this.playTone({ freq: n, type: "triangle", duration: 0.16, gain: 0.26, delay: i * 0.065 });
+          });
+        }
+
+        gameOver() {
+          const notes = [392.0, 349.23, 311.13, 261.63, 196.0];
+          notes.forEach((n, i) => {
+            this.playTone({ freq: n, endFreq: n * 0.92, type: "sawtooth", duration: 0.22, gain: 0.26, delay: i * 0.11 });
+          });
+        }
+      }
+
+      // =========================================================================
+      // 2. 本地最高分排行榜存储管理 (localStorage)
+      // =========================================================================
+      const LB_STORAGE_KEY = "cyber_neon_breakout_leaderboard_v1";
+
+      function loadLeaderboard() {
+        try {
+          const raw = localStorage.getItem(LB_STORAGE_KEY);
+          if (!raw) {
+            const seed = [
+              { name: "CYBER-ZERO", score: 4800, maxCombo: 6, level: 3, date: "预设纪录" },
+              { name: "NEON-PULSE", score: 2650, maxCombo: 4, level: 2, date: "预设纪录" },
+              { name: "SYNTH-WAVE", score: 1200, maxCombo: 3, level: 1, date: "预设纪录" }
+            ];
+            localStorage.setItem(LB_STORAGE_KEY, JSON.stringify(seed));
+            return seed;
+          }
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveLeaderboardEntry(entry) {
+        const list = loadLeaderboard();
+        list.push(entry);
+        list.sort((a, b) => b.score - a.score || b.maxCombo - a.maxCombo);
+        const trimmed = list.slice(0, 10);
+        try {
+          localStorage.setItem(LB_STORAGE_KEY, JSON.stringify(trimmed));
+        } catch {}
+        return trimmed;
+      }
+
+      function clearLeaderboard() {
+        try {
+          localStorage.setItem(LB_STORAGE_KEY, JSON.stringify([]));
+        } catch {}
+        return [];
+      }
+
+      // =========================================================================
+      // 3. 游戏核心状态与防卡死物理常量
+      // =========================================================================
+      const canvas = document.getElementById("gameCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;   // 800
+      const H = canvas.height;  // 600
+
+      const audio = new CyberAudioEngine();
+
+      // DOM 引用
+      const hudScore = document.getElementById("hudScore");
+      const hudCombo = document.getElementById("hudCombo");
+      const comboMeterFill = document.getElementById("comboMeterFill");
+      const hudBest = document.getElementById("hudBest");
+      const hudLevel = document.getElementById("hudLevel");
+      const hudLives = document.getElementById("hudLives");
+      const gameOverlay = document.getElementById("gameOverlay");
+      const overlayTitle = document.getElementById("overlayTitle");
+      const overlayDesc = document.getElementById("overlayDesc");
+      const scoreSubmitBox = document.getElementById("scoreSubmitBox");
+      const finalStatsText = document.getElementById("finalStatsText");
+      const playerNameInput = document.getElementById("playerNameInput");
+      const saveScoreBtn = document.getElementById("saveScoreBtn");
+      const startBtn = document.getElementById("startBtn");
+      const pauseBtn = document.getElementById("pauseBtn");
+      const muteBtn = document.getElementById("muteBtn");
+      const stressTestBtn = document.getElementById("stressTestBtn");
+      const statusBannerText = document.getElementById("statusBannerText");
+      const clearLbBtn = document.getElementById("clearLbBtn");
+      const leaderboardList = document.getElementById("leaderboardList");
+
+      // 物理防卡死常量
+      const BALL_RADIUS = 7.5;
+      const MIN_VY_RATIO = 0.24;          // 强制最小纵向速度比例 (>= ~14°)，杜绝水平死循环弹跳
+      const MAX_BOUNCES_WITHOUT_HIT = 22; // 连续撞墙未碰砖块/挡板自动微扰角度，杜绝几何闭合死循环
+      const SUBSTEP_MAX_DIST = 2.6;       // 每次物理子步长球移动不超过 2.6px (< 球半径 35%)，彻底杜绝穿模与砖缝卡死
+      const MAX_ACTIVE_BALLS = 21;        // 场上最多同时存在能量球上限，兼顾爽快感与帧率稳定
+
+      const BRICK_THEMES = [
+        { fill: "#ff2a85", glow: "#ff2a85", score: 120 }, // 霓虹粉
+        { fill: "#00f5ff", glow: "#00f5ff", score: 100 }, // 赛博青
+        { fill: "#b829ff", glow: "#b829ff", score: 110 }, // 电光紫
+        { fill: "#39ff14", glow: "#39ff14", score: 95  }, // 荧光绿
+        { fill: "#ffbe0b", glow: "#ffbe0b", score: 130 }  // 琥珀金
+      ];
+
+      const state = {
+        mode: "menu", // menu | playing | paused | gameover
+        score: 0,
+        bestScore: 0,
+        level: 1,
+        lives: 3,
+        comboCount: 0,
+        multiplier: 1,
+        maxMultiplier: 1,
+        comboTimer: 0,
+        comboMaxTime: 3.4, // 秒
+        wideTimer: 0,
+        wideMaxTime: 12.0,
+        shakeTime: 0,
+        shakeMag: 0,
+        scoreSavedThisRun: false,
+        gridOffset: 0,
+        physicsDiagnostics: {
+          substepsRun: 0,
+          antiHorizontalCorrections: 0,
+          antiPinchCorrections: 0,
+          antiLoopPerturbations: 0,
+          seamSingleResolutions: 0,
+          nanRecoveries: 0
+        }
+      };
+
+      const paddle = {
+        baseW: 116,
+        w: 116,
+        targetW: 116,
+        h: 15,
+        x: (W - 116) / 2,
+        y: H - 42,
+        speed: 660,
+        vx: 0
+      };
+
+      let balls = [];
+      let bricks = [];
+      let particles = [];
+      let shockwaves = [];
+      let floatingTexts = [];
+      let powerups = [];
+
+      const keys = { left: false, right: false };
+
+      // =========================================================================
+      // 4. 排行榜 UI 渲染
+      // =========================================================================
+      function renderLeaderboard() {
+        const list = loadLeaderboard();
+        state.bestScore = list.length > 0 ? Math.max(state.bestScore, list[0].score) : state.bestScore;
+        hudBest.textContent = state.bestScore.toLocaleString();
+
+        if (list.length === 0) {
+          leaderboardList.innerHTML = `<li class="empty-lb">暂无特工战绩，等你创造纪录！</li>`;
+          return;
+        }
+
+        leaderboardList.innerHTML = list
+          .map((item, idx) => {
+            const topClass = idx < 3 ? `top-${idx + 1}` : "";
+            const safeName = String(item.name || "AGENT").replace(/[<>&"']/g, "");
+            const sub = `关卡 ${item.level || 1} · 最高 x${item.maxCombo || 1} · ${item.date || ""}`;
+            return `
+              <li class="lb-row ${topClass}">
+                <span class="lb-rank">#${idx + 1}</span>
+                <div class="lb-meta">
+                  <span class="lb-name">${safeName}</span>
+                  <span class="lb-sub">${sub}</span>
+                </div>
+                <span class="lb-score">${Number(item.score || 0).toLocaleString()}</span>
+              </li>
+            `;
+          })
+          .join("");
+      }
+
+      // =========================================================================
+      // 5. 关卡与实体创建
+      // =========================================================================
+      function getBaseBallSpeed(level) {
+        return Math.min(620, 410 + (level - 1) * 26);
+      }
+
+      function createAttachedBall() {
+        const speed = getBaseBallSpeed(state.level);
+        return {
+          x: paddle.x + paddle.w / 2,
+          y: paddle.y - BALL_RADIUS - 1,
+          vx: speed * 0.45,
+          vy: -speed * 0.89,
+          speed,
+          r: BALL_RADIUS,
+          attached: true,
+          trail: [],
+          bouncesWithoutProgress: 0
+        };
+      }
+
+      function buildStageBricks(level) {
+        bricks = [];
+        const cols = 10;
+        const rows = Math.min(8, 5 + Math.floor((level - 1) / 1));
+        const marginX = 48;
+        const topY = 66;
+        const gap = 7;
+        const brickW = (W - marginX * 2 - gap * (cols - 1)) / cols;
+        const brickH = 23;
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            // 随关卡变化的赛博几何阵列图案
+            if (level % 3 === 2 && (r + c) % 7 === 0) continue;
+            if (level % 3 === 0 && c === 4 && r % 2 === 1) continue;
+
+            const theme = BRICK_THEMES[(r + level - 1) % BRICK_THEMES.length];
+            const isArmor = (r === 0 && level >= 1 && (c % 2 === 0)) || (level >= 2 && r === 1 && (c + r) % 3 === 0);
+            const maxHp = isArmor ? (level >= 4 ? 3 : 2) : 1;
+
+            bricks.push({
+              x: marginX + c * (brickW + gap),
+              y: topY + r * (brickH + gap),
+              w: brickW,
+              h: brickH,
+              hp: maxHp,
+              maxHp,
+              color: isArmor ? "#d8e6ff" : theme.fill,
+              glow: isArmor ? "#b829ff" : theme.glow,
+              baseColor: theme.fill,
+              score: theme.score * maxHp,
+              hitFlash: 0
+            });
+          }
+        }
+      }
+
+      function resetCombo() {
+        state.comboCount = 0;
+        state.multiplier = 1;
+        state.comboTimer = 0;
+        updateHud();
+      }
+
+      function calcMultiplier(comboCount) {
+        if (comboCount >= 18) return 8;
+        if (comboCount >= 13) return 6;
+        if (comboCount >= 9) return 5;
+        if (comboCount >= 6) return 4;
+        if (comboCount >= 4) return 3;
+        if (comboCount >= 2) return 2;
+        return 1;
+      }
+
+      function registerComboHit() {
+        state.comboCount += 1;
+        state.multiplier = calcMultiplier(state.comboCount);
+        if (state.multiplier > state.maxMultiplier) {
+          state.maxMultiplier = state.multiplier;
+        }
+        state.comboTimer = state.comboMaxTime;
+      }
+
+      // =========================================================================
+      // 6. 粒子爆炸特效 & 浮动文字 & 道具生成
+      // =========================================================================
+      function spawnBrickExplosion(bx, by, color, count = 26, intense = false) {
+        // 冲击波光环
+        shockwaves.push({
+          x: bx,
+          y: by,
+          r: 6,
+          maxR: intense ? 68 : 48,
+          alpha: 0.9,
+          color
+        });
+
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const spd = (intense ? 90 : 60) + Math.random() * (intense ? 290 : 220);
+          const isShard = i % 4 === 0;
+          particles.push({
+            x: bx + (Math.random() - 0.5) * 18,
+            y: by + (Math.random() - 0.5) * 10,
+            vx: Math.cos(angle) * spd,
+            vy: Math.sin(angle) * spd - 25,
+            size: isShard ? 4.5 + Math.random() * 4 : 2 + Math.random() * 3.2,
+            life: 0.42 + Math.random() * 0.42,
+            maxLife: 0.84,
+            color: Math.random() < 0.22 ? "#ffffff" : color,
+            shard: isShard,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 14
+          });
+        }
+
+        // 控制粒子池上限防止极端高并发卡顿
+        if (particles.length > 750) {
+          particles.splice(0, particles.length - 750);
+        }
+      }
+
+      function addFloatingText(x, y, text, color = "#00f5ff", scale = 1) {
+        floatingTexts.push({
+          x: Math.max(55, Math.min(W - 55, x)),
+          y,
+          text,
+          color,
+          scale,
+          life: 0.95,
+          maxLife: 0.95
+        });
+      }
+
+      function maybeSpawnPowerup(x, y, guaranteed = false) {
+        // 约 24% 概率掉落道具，保证玩家试玩很快能体验到两种核心道具
+        if (!guaranteed && Math.random() > 0.24) return;
+        const type = Math.random() < 0.52 ? "MULTIBALL" : "WIDEPADDLE";
+        powerups.push({
+          x,
+          y,
+          w: 94,
+          h: 24,
+          vy: 148,
+          type,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      function activatePowerup(type, px, py) {
+        if (type === "MULTIBALL") {
+          audio.powerupMultiBall();
+          addFloatingText(px, py - 12, "⚡ 三球分裂!", "#00f5ff", 1.25);
+
+          // 若当前只有吸附在挡板上的球，先自动发射它再分裂
+          balls.forEach((b) => {
+            if (b.attached) {
+              b.attached = false;
+              const angle = -Math.PI / 2 + (Math.random() - 0.5) * 0.35;
+              b.vx = Math.cos(angle) * b.speed;
+              b.vy = Math.sin(angle) * b.speed;
+            }
+          });
+
+          const existing = [...balls];
+          const spreadAngles = [-0.38, 0.38]; // ±21.8° 扇形分裂
+          for (const src of existing) {
+            for (const delta of spreadAngles) {
+              if (balls.length >= MAX_ACTIVE_BALLS) break;
+              const baseAngle = Math.atan2(src.vy, src.vx);
+              const newAngle = baseAngle + delta;
+              const nb = {
+                x: src.x,
+                y: src.y,
+                vx: Math.cos(newAngle) * src.speed,
+                vy: Math.sin(newAngle) * src.speed,
+                speed: src.speed,
+                r: BALL_RADIUS,
+                attached: false,
+                trail: [],
+                bouncesWithoutProgress: 0
+              };
+              sanitizeBallVelocity(nb);
+              balls.push(nb);
+            }
+          }
+          spawnBrickExplosion(px, py, "#00f5ff", 22, true);
+        } else if (type === "WIDEPADDLE") {
+          audio.powerupWidePaddle();
+          state.wideTimer = state.wideMaxTime;
+          paddle.targetW = Math.round(paddle.baseW * 1.65);
+          addFloatingText(px, py - 12, "⇔ 加长挡板!", "#39ff14", 1.25);
+          spawnBrickExplosion(px, py, "#39ff14", 22, true);
+        }
+      }
+
+      // =========================================================================
+      // 7. 防卡死核心物理校正函数
+      // =========================================================================
+      function sanitizeBallVelocity(ball) {
+        // 1. 防止 NaN / Infinity 异常数值卡死
+        if (!Number.isFinite(ball.x) || !Number.isFinite(ball.y) ||
+            !Number.isFinite(ball.vx) || !Number.isFinite(ball.vy)) {
+          state.physicsDiagnostics.nanRecoveries++;
+          ball.x = paddle.x + paddle.w / 2;
+          ball.y = paddle.y - ball.r - 4;
+          ball.vx = ball.speed * 0.45;
+          ball.vy = -ball.speed * 0.89;
+          return;
+        }
+
+        // 2. 归一化速度模长到 ball.speed
+        let len = Math.hypot(ball.vx, ball.vy);
+        if (len < 1e-4) {
+          ball.vx = ball.speed * 0.4;
+          ball.vy = -ball.speed * 0.9165;
+          len = ball.speed;
+        }
+
+        let nx = ball.vx / len;
+        let ny = ball.vy / len;
+
+        // 3. 强制最小纵向分量，彻底消灭水平无限往返卡死
+        if (Math.abs(ny) < MIN_VY_RATIO) {
+          state.physicsDiagnostics.antiHorizontalCorrections++;
+          const signY = ny === 0 ? -1 : Math.sign(ny);
+          const signX = nx === 0 ? (Math.random() < 0.5 ? -1 : 1) : Math.sign(nx);
+          ny = signY * MIN_VY_RATIO;
+          nx = signX * Math.sqrt(1 - ny * ny);
+        }
+
+        // 4. 防止纯垂直死循环（略微给一点水平偏移）
+        if (Math.abs(nx) < 0.045) {
+          const signX = nx === 0 ? (Math.random() < 0.5 ? -1 : 1) : Math.sign(nx);
+          nx = signX * 0.06;
+          ny = Math.sign(ny || -1) * Math.sqrt(1 - nx * nx);
+        }
+
+        ball.vx = nx * ball.speed;
+        ball.vy = ny * ball.speed;
+      }
+
+      // 圆形与矩形精确碰撞检测，返回穿透深度与法线；无碰撞返回 null
+      function inspectCircleRectCollision(ball, rect) {
+        const closestX = Math.max(rect.x, Math.min(ball.x, rect.x + rect.w));
+        const closestY = Math.max(rect.y, Math.min(ball.y, rect.y + rect.h));
+        const dx = ball.x - closestX;
+        const dy = ball.y - closestY;
+        const distSq = dx * dx + dy * dy;
+
+        if (distSq >= ball.r * ball.r) return null;
+
+        // 球心在矩形外部但圆弧相交
+        if (distSq > 1e-6) {
+          const dist = Math.sqrt(distSq);
+          return {
+            penetration: ball.r - dist,
+            nx: dx / dist,
+            ny: dy / dist
+          };
+        }
+
+        // 极端情况：球心已进入矩形内部，沿最短逃逸轴推出
+        const leftPen = (ball.x - rect.x) + ball.r;
+        const rightPen = (rect.x + rect.w - ball.x) + ball.r;
+        const topPen = (ball.y - rect.y) + ball.r;
+        const bottomPen = (rect.y + rect.h - ball.y) + ball.r;
+        const minPen = Math.min(leftPen, rightPen, topPen, bottomPen);
+
+        if (minPen === topPen) return { penetration: topPen, nx: 0, ny: -1 };
+        if (minPen === bottomPen) return { penetration: bottomPen, nx: 0, ny: 1 };
+        if (minPen === leftPen) return { penetration: leftPen, nx: -1, ny: 0 };
+        return { penetration: rightPen, nx: 1, ny: 0 };
+      }
+
+      function stepSingleBallSubstep(ball, subDt) {
+        state.physicsDiagnostics.substepsRun++;
+        ball.x += ball.vx * subDt;
+        ball.y += ball.vy * subDt;
+
+        let hitWallThisStep = false;
+
+        // 1. 左右边界与顶部边界碰撞 + 位置直接分离
+        if (ball.x - ball.r < 0) {
+          ball.x = ball.r + 0.2;
+          ball.vx = Math.abs(ball.vx);
+          hitWallThisStep = true;
+        } else if (ball.x + ball.r > W) {
+          ball.x = W - ball.r - 0.2;
+          ball.vx = -Math.abs(ball.vx);
+          hitWallThisStep = true;
+        }
+
+        if (ball.y - ball.r < 0) {
+          ball.y = ball.r + 0.2;
+          ball.vy = Math.abs(ball.vy);
+          hitWallThisStep = true;
+        }
+
+        if (hitWallThisStep) {
+          ball.bouncesWithoutProgress++;
+          if (ball.bouncesWithoutProgress >= MAX_BOUNCES_WITHOUT_HIT) {
+            // 闭合几何轨道防死锁微扰
+            state.physicsDiagnostics.antiLoopPerturbations++;
+            const angle = Math.atan2(ball.vy, ball.vx) + (Math.random() < 0.5 ? 0.16 : -0.16);
+            ball.vx = Math.cos(angle) * ball.speed;
+            ball.vy = Math.sin(angle) * ball.speed;
+            ball.bouncesWithoutProgress = 0;
+          }
+          sanitizeBallVelocity(ball);
+          audio.wallHit();
+        }
+
+        // 2. 挡板碰撞检测（包含侧面挤压与墙角夹击防卡死）
+        const padCol = inspectCircleRectCollision(ball, paddle);
+        if (padCol) {
+          ball.bouncesWithoutProgress = 0;
+
+          // 判断是否是挡板靠近墙壁把球夹在墙与挡板之间，或是正常接球
+          const pinchedNearWall =
+            (ball.x - ball.r <= 2.5 && paddle.x <= ball.r * 2.2) ||
+            (ball.x + ball.r >= W - 2.5 && paddle.x + paddle.w >= W - ball.r * 2.2);
+
+          if (pinchedNearWall || ball.y <= paddle.y + paddle.h * 0.65 || ball.vy > 0) {
+            if (pinchedNearWall) {
+              state.physicsDiagnostics.antiPinchCorrections++;
+            }
+            // 一律向上安全弹出挡板顶面，杜绝球卡在挡板内部或墙缝反复震荡
+            ball.y = paddle.y - ball.r - 0.6;
+            ball.x = Math.max(ball.r + 1, Math.min(W - ball.r - 1, ball.x));
+
+            const hitOffset = (ball.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2);
+            const clampedOffset = Math.max(-0.95, Math.min(0.95, hitOffset));
+            // 最大反弹偏角 64°，并叠加少量挡板移动惯性
+            const bounceAngle = clampedOffset * (Math.PI * 0.355);
+            ball.vx = Math.sin(bounceAngle) * ball.speed + paddle.vx * 0.08;
+            ball.vy = -Math.cos(bounceAngle) * ball.speed;
+            sanitizeBallVelocity(ball);
+            audio.paddleHit(clampedOffset);
+
+            // 挡板接球轻微火花
+            spawnBrickExplosion(ball.x, paddle.y, "#00f5ff", 7, false);
+          } else {
+            // 球已在挡板下半部擦边下落，向侧面推开避免卡住
+            ball.x += padCol.nx * (padCol.penetration + 1.0);
+            ball.y += padCol.ny * (padCol.penetration + 1.0);
+            if (padCol.nx !== 0) {
+              ball.vx = Math.sign(padCol.nx) * Math.max(Math.abs(ball.vx), ball.speed * 0.45);
+              sanitizeBallVelocity(ball);
+            }
+          }
+        }
+
+        // 3. 砖块碰撞：穿透深度加权法线合成 + 单次反射结算
+        //    同时消除「双砖接缝 vy 二次翻转穿墙」与「接缝幽灵顶点异常偏折 (Ghost Vertex)」两大经典 Bug！
+        let bestBrickIdx = -1;
+        let bestCol = null;
+        let sumNx = 0;
+        let sumNy = 0;
+        let overlapCount = 0;
+
+        for (let i = 0; i < bricks.length; i++) {
+          const b = bricks[i];
+          if (b.hp <= 0) continue;
+          const col = inspectCircleRectCollision(ball, b);
+          if (col) {
+            overlapCount++;
+            const weight = Math.max(0.05, col.penetration);
+            sumNx += col.nx * weight;
+            sumNy += col.ny * weight;
+            if (!bestCol || col.penetration > bestCol.penetration) {
+              bestCol = col;
+              bestBrickIdx = i;
+            }
+          }
+        }
+
+        if (overlapCount > 1) {
+          state.physicsDiagnostics.seamSingleResolutions++;
+        }
+
+        if (bestBrickIdx !== -1 && bestCol) {
+          const brick = bricks[bestBrickIdx];
+          ball.bouncesWithoutProgress = 0;
+
+          let resolveNx = bestCol.nx;
+          let resolveNy = bestCol.ny;
+          if (overlapCount > 1) {
+            const normLen = Math.hypot(sumNx, sumNy);
+            if (normLen > 1e-3) {
+              resolveNx = sumNx / normLen;
+              resolveNy = sumNy / normLen;
+            }
+          }
+
+          // 先将球沿合成碰撞法线完整推出砖块外部 (+0.6px 安全余量)
+          ball.x += resolveNx * (bestCol.penetration + 0.6);
+          ball.y += resolveNy * (bestCol.penetration + 0.6);
+
+          // 仅当球正朝向碰撞面运动时才执行单次速度反射，防止二次反转
+          const vn = ball.vx * resolveNx + ball.vy * resolveNy;
+          if (vn < 0) {
+            ball.vx -= 2 * vn * resolveNx;
+            ball.vy -= 2 * vn * resolveNy;
+          }
+          sanitizeBallVelocity(ball);
+
+          // 结算砖块伤害、连击、粒子与道具
+          handleBrickHit(brick);
+        }
+      }
+
+      function handleBrickHit(brick) {
+        brick.hp -= 1;
+        brick.hitFlash = 1.0;
+        registerComboHit();
+
+        const cx = brick.x + brick.w / 2;
+        const cy = brick.y + brick.h / 2;
+
+        if (brick.hp <= 0) {
+          const gained = brick.score * state.multiplier;
+          state.score += gained;
+          if (state.score > state.bestScore) {
+            state.bestScore = state.score;
+          }
+
+          audio.brickBreak(state.comboCount);
+          spawnBrickExplosion(cx, cy, brick.baseColor, brick.maxHp > 1 ? 36 : 26, brick.maxHp > 1);
+
+          const label = state.multiplier > 1 ? `+${gained} ×${state.multiplier}` : `+${gained}`;
+          addFloatingText(cx, cy, label, state.multiplier >= 4 ? "#ffbe0b" : brick.baseColor, state.multiplier >= 4 ? 1.18 : 1.0);
+
+          state.shakeTime = 0.11;
+          state.shakeMag = Math.min(7, 2.2 + state.multiplier * 0.55);
+
+          maybeSpawnPowerup(cx, cy, brick.maxHp > 1 && Math.random() < 0.42);
+        } else {
+          // 装甲砖块受损换色与火花
+          const gained = 35 * state.multiplier;
+          state.score += gained;
+          brick.color = brick.baseColor;
+          audio.brickArmorHit(state.comboCount);
+          spawnBrickExplosion(cx, cy, "#ffffff", 12, false);
+          addFloatingText(cx, cy, `+${gained}`, "#d8e6ff", 0.9);
+        }
+
+        updateHud();
+      }
+
+      // =========================================================================
+      // 8. 主更新循环 (Update)
+      // =========================================================================
+      function updateGame(dt) {
+        // 背景赛博网格滚动
+        state.gridOffset = (state.gridOffset + dt * 28) % 40;
+
+        if (state.mode !== "playing") return;
+
+        // 震屏衰减
+        if (state.shakeTime > 0) {
+          state.shakeTime = Math.max(0, state.shakeTime - dt);
+        }
+
+        // 连击能量条衰减
+        if (state.comboCount > 0) {
+          state.comboTimer -= dt;
+          if (state.comboTimer <= 0) {
+            resetCombo();
+          }
+        }
+        const comboPct = state.comboCount > 0 ? Math.max(0, (state.comboTimer / state.comboMaxTime) * 100) : 0;
+        comboMeterFill.style.width = `${comboPct.toFixed(1)}%`;
+
+        // 加长挡板计时与平滑插值（保证靠近墙壁变宽时自动向内收缩，绝不越界挤压球）
+        if (state.wideTimer > 0) {
+          state.wideTimer -= dt;
+          if (state.wideTimer <= 0) {
+            state.wideTimer = 0;
+            paddle.targetW = paddle.baseW;
+          }
+        }
+        const prevCenter = paddle.x + paddle.w / 2;
+        paddle.w += (paddle.targetW - paddle.w) * Math.min(1, dt * 12);
+        paddle.x = prevCenter - paddle.w / 2;
+
+        // 键盘移动挡板
+        const prevPaddleX = paddle.x;
+        if (keys.left) paddle.x -= paddle.speed * dt;
+        if (keys.right) paddle.x += paddle.speed * dt;
+        paddle.x = Math.max(0, Math.min(W - paddle.w, paddle.x));
+        paddle.vx = (paddle.x - prevPaddleX) / Math.max(dt, 0.001);
+
+        // 更新所有能量球（采用自适应物理子步长）
+        for (let i = balls.length - 1; i >= 0; i--) {
+          const b = balls[i];
+          if (b.attached) {
+            b.x = paddle.x + paddle.w / 2;
+            b.y = paddle.y - b.r - 1;
+            continue;
+          }
+
+          // 记录拖尾
+          b.trail.push({ x: b.x, y: b.y });
+          if (b.trail.length > 11) b.trail.shift();
+
+          const totalDist = b.speed * dt;
+          const steps = Math.max(1, Math.min(24, Math.ceil(totalDist / SUBSTEP_MAX_DIST)));
+          const subDt = dt / steps;
+
+          for (let s = 0; s < steps; s++) {
+            stepSingleBallSubstep(b, subDt);
+            if (b.y - b.r > H + 14) break;
+          }
+
+          // 球落出底线
+          if (b.y - b.r > H + 14) {
+            balls.splice(i, 1);
+          }
+        }
+
+        // 清理已击碎砖块与受击闪白
+        for (let i = bricks.length - 1; i >= 0; i--) {
+          if (bricks[i].hp <= 0) {
+            bricks.splice(i, 1);
+          } else if (bricks[i].hitFlash > 0) {
+            bricks[i].hitFlash = Math.max(0, bricks[i].hitFlash - dt * 6);
+          }
+        }
+
+        // 检查所有球掉落 -> 扣除能量核
+        if (balls.length === 0) {
+          state.lives -= 1;
+          resetCombo();
+          audio.loseLife();
+          state.shakeTime = 0.25;
+          state.shakeMag = 8;
+          updateHud();
+
+          if (state.lives <= 0) {
+            triggerGameOver();
+            return;
+          } else {
+            balls.push(createAttachedBall());
+          }
+        }
+
+        // 检查关卡清空 -> 晋级下一关
+        if (bricks.length === 0) {
+          state.level += 1;
+          state.score += 500 * state.level;
+          if (state.score > state.bestScore) state.bestScore = state.score;
+          audio.stageClear();
+          addFloatingText(W / 2, H / 2, `STAGE ${state.level} UNLOCKED!`, "#00f5ff", 1.45);
+          powerups = [];
+          buildStageBricks(state.level);
+          balls = [createAttachedBall()];
+          updateHud();
+        }
+
+        // 更新掉落道具胶囊
+        for (let i = powerups.length - 1; i >= 0; i--) {
+          const p = powerups[i];
+          p.y += p.vy * dt;
+          p.phase += dt * 7;
+
+          // 与挡板碰撞拾取
+          const hitPaddle =
+            p.x + p.w / 2 >= paddle.x &&
+            p.x - p.w / 2 <= paddle.x + paddle.w &&
+            p.y + p.h / 2 >= paddle.y &&
+            p.y - p.h / 2 <= paddle.y + paddle.h + 8;
+
+          if (hitPaddle) {
+            activatePowerup(p.type, p.x, paddle.y);
+            powerups.splice(i, 1);
+            continue;
+          }
+
+          if (p.y - p.h > H + 20) {
+            powerups.splice(i, 1);
+          }
+        }
+
+        // 更新粒子系统
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const pt = particles[i];
+          pt.life -= dt;
+          if (pt.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          pt.vx *= Math.pow(0.92, dt * 60);
+          pt.vy = pt.vy * Math.pow(0.94, dt * 60) + 210 * dt;
+          pt.x += pt.vx * dt;
+          pt.y += pt.vy * dt;
+          pt.rot += pt.vRot * dt;
+        }
+
+        // 更新冲击波
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+          const sw = shockwaves[i];
+          sw.r += 210 * dt;
+          sw.alpha -= 2.3 * dt;
+          if (sw.alpha <= 0 || sw.r >= sw.maxR) {
+            shockwaves.splice(i, 1);
+          }
+        }
+
+        // 更新浮动得分飘字
+        for (let i = floatingTexts.length - 1; i >= 0; i--) {
+          const ft = floatingTexts[i];
+          ft.life -= dt;
+          ft.y -= 42 * dt;
+          if (ft.life <= 0) {
+            floatingTexts.splice(i, 1);
+          }
+        }
+      }
+
+      // =========================================================================
+      // 9. 赛博霓虹渲染管线 (Render)
+      // =========================================================================
+      function drawRoundedRect(x, y, w, h, r) {
+        const rr = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rr, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rr);
+        ctx.arcTo(x + w, y + h, x, y + h, rr);
+        ctx.arcTo(x, y + h, x, y, rr);
+        ctx.arcTo(x, y, x + w, y, rr);
+        ctx.closePath();
+      }
+
+      function renderGame() {
+        ctx.save();
+
+        // 震屏偏移
+        if (state.shakeTime > 0) {
+          const dx = (Math.random() - 0.5) * 2 * state.shakeMag;
+          const dy = (Math.random() - 0.5) * 2 * state.shakeMag;
+          ctx.translate(dx, dy);
+        }
+
+        // 1. 深空赛博底色与透视霓虹网格
+        ctx.fillStyle = "#040611";
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = "rgba(0, 245, 255, 0.065)";
+        ctx.lineWidth = 1;
+        for (let x = 0; x <= W; x += 40) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, H);
+          ctx.stroke();
+        }
+        for (let y = state.gridOffset; y <= H; y += 40) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(W, y);
+          ctx.stroke();
+        }
+
+        // 底部危险激光警戒线
+        ctx.strokeStyle = "rgba(255, 42, 133, 0.25)";
+        ctx.setLineDash([8, 8]);
+        ctx.beginPath();
+        ctx.moveTo(0, H - 8);
+        ctx.lineTo(W, H - 8);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // 2. 绘制砖块阵列
+        for (const b of bricks) {
+          ctx.save();
+          ctx.shadowColor = b.glow;
+          ctx.shadowBlur = 12;
+          drawRoundedRect(b.x, b.y, b.w, b.h, 5);
+          ctx.fillStyle = b.hitFlash > 0.2 ? "#ffffff" : b.color;
+          ctx.fill();
+
+          // 内部高光科技边框
+          ctx.shadowBlur = 0;
+          ctx.lineWidth = b.hp > 1 ? 2 : 1;
+          ctx.strokeStyle = b.hp > 1 ? "#ffffff" : "rgba(255,255,255,0.45)";
+          ctx.stroke();
+
+          // 顶部镜面反光条
+          ctx.fillStyle = "rgba(255,255,255,0.26)";
+          ctx.fillRect(b.x + 4, b.y + 3, b.w - 8, 3);
+
+          // 多生命装甲标识
+          if (b.hp > 1) {
+            ctx.fillStyle = "#05060f";
+            ctx.font = "bold 11px 'Segoe UI', sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(`×${b.hp}`, b.x + b.w / 2, b.y + b.h / 2 + 1);
+          }
+          ctx.restore();
+        }
+
+        // 3. 绘制掉落道具胶囊
+        for (const p of powerups) {
+          ctx.save();
+          const isMulti = p.type === "MULTIBALL";
+          const mainColor = isMulti ? "#00f5ff" : "#39ff14";
+          const pulse = 1 + Math.sin(p.phase) * 0.06;
+
+          ctx.translate(p.x, p.y);
+          ctx.scale(pulse, pulse);
+          ctx.shadowColor = mainColor;
+          ctx.shadowBlur = 16;
+
+          drawRoundedRect(-p.w / 2, -p.h / 2, p.w, p.h, 12);
+          ctx.fillStyle = "rgba(6, 12, 28, 0.92)";
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = mainColor;
+          ctx.stroke();
+
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = mainColor;
+          ctx.font = "bold 12px 'Segoe UI', 'Microsoft YaHei', sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(isMulti ? "⚡三球分裂" : "⇔加长挡板", 0, 0.5);
+          ctx.restore();
+        }
+
+        // 4. 绘制霓虹挡板 & 加长道具剩余时间进度条
+        ctx.save();
+        const isWide = state.wideTimer > 0;
+        const padGlow = isWide ? "#39ff14" : "#00f5ff";
+        ctx.shadowColor = padGlow;
+        ctx.shadowBlur = 18;
+
+        const grad = ctx.createLinearGradient(paddle.x, paddle.y, paddle.x + paddle.w, paddle.y);
+        if (isWide) {
+          grad.addColorStop(0, "#39ff14");
+          grad.addColorStop(0.5, "#d8ffce");
+          grad.addColorStop(1, "#00f5ff");
+        } else {
+          grad.addColorStop(0, "#00f5ff");
+          grad.addColorStop(0.5, "#ffffff");
+          grad.addColorStop(1, "#ff2a85");
+        }
+
+        drawRoundedRect(paddle.x, paddle.y, paddle.w, paddle.h, 8);
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // 若加长挡板生效中，在挡板下方绘制能量持续时间条
+        if (isWide) {
+          ctx.shadowBlur = 0;
+          const ratio = Math.max(0, state.wideTimer / state.wideMaxTime);
+          ctx.fillStyle = "rgba(57, 255, 20, 0.25)";
+          ctx.fillRect(paddle.x, paddle.y + paddle.h + 4, paddle.w, 3);
+          ctx.fillStyle = "#39ff14";
+          ctx.fillRect(paddle.x, paddle.y + paddle.h + 4, paddle.w * ratio, 3);
+        }
+        ctx.restore();
+
+        // 5. 绘制能量球与等离子拖尾
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        for (const b of balls) {
+          for (let i = 0; i < b.trail.length; i++) {
+            const t = b.trail[i];
+            const ratio = (i + 1) / b.trail.length;
+            ctx.beginPath();
+            ctx.arc(t.x, t.y, b.r * ratio * 0.82, 0, Math.PI * 2);
+            ctx.fillStyle = state.multiplier >= 4
+              ? `rgba(255, 190, 11, ${ratio * 0.35})`
+              : `rgba(0, 245, 255, ${ratio * 0.34})`;
+            ctx.fill();
+          }
+
+          ctx.shadowColor = state.multiplier >= 4 ? "#ffbe0b" : "#00f5ff";
+          ctx.shadowBlur = 16;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.fillStyle = "#ffffff";
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // 发射瞄准引导虚线
+        if (state.mode === "playing" && balls.length === 1 && balls[0].attached) {
+          ctx.save();
+          ctx.strokeStyle = "rgba(0, 245, 255, 0.5)";
+          ctx.setLineDash([5, 5]);
+          ctx.beginPath();
+          ctx.moveTo(balls[0].x, balls[0].y);
+          ctx.lineTo(balls[0].x, balls[0].y - 58);
+          ctx.stroke();
+          ctx.fillStyle = "rgba(232, 247, 255, 0.82)";
+          ctx.font = "13px 'Microsoft YaHei', sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("点击画面或按 [空格键] 发射能量球", W / 2, H - 86);
+          ctx.restore();
+        }
+
+        // 6. 绘制粒子爆炸与冲击波 (Additive Neon Glow)
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+
+        for (const sw of shockwaves) {
+          ctx.beginPath();
+          ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+          ctx.strokeStyle = sw.color;
+          ctx.globalAlpha = Math.max(0, sw.alpha);
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+        }
+
+        for (const pt of particles) {
+          const alpha = Math.max(0, pt.life / pt.maxLife);
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = pt.color;
+          if (pt.shard) {
+            ctx.save();
+            ctx.translate(pt.x, pt.y);
+            ctx.rotate(pt.rot);
+            ctx.fillRect(-pt.size / 2, -pt.size / 2, pt.size, pt.size * 0.65);
+            ctx.restore();
+          } else {
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+
+        // 7. 绘制浮动连击得分文字
+        for (const ft of floatingTexts) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, ft.life / ft.maxLife);
+          ctx.font = `800 ${Math.round(15 * ft.scale)}px 'Segoe UI', 'Microsoft YaHei', sans-serif`;
+          ctx.textAlign = "center";
+          ctx.shadowColor = ft.color;
+          ctx.shadowBlur = 10;
+          ctx.fillStyle = ft.color;
+          ctx.fillText(ft.text, ft.x, ft.y);
+          ctx.restore();
+        }
+
+        // 画布右上角大号动态连击水印提示
+        if (state.comboCount >= 2 && state.mode === "playing") {
+          ctx.save();
+          ctx.textAlign = "right";
+          ctx.font = "900 22px 'Segoe UI', sans-serif";
+          ctx.fillStyle = state.multiplier >= 4 ? "#ffbe0b" : "#00f5ff";
+          ctx.shadowColor = ctx.fillStyle;
+          ctx.shadowBlur = 14;
+          ctx.fillText(`${state.comboCount} HIT COMBO · ×${state.multiplier}`, W - 18, 34);
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      // =========================================================================
+      // 10. HUD 与游戏流程控制
+      // =========================================================================
+      function updateHud() {
+        hudScore.textContent = state.score.toLocaleString();
+        hudBest.textContent = state.bestScore.toLocaleString();
+        hudLevel.textContent = String(state.level);
+        hudLives.textContent = "♥".repeat(Math.max(0, state.lives)) || "0";
+
+        hudCombo.textContent = `x${state.multiplier}`;
+        if (state.multiplier >= 3) {
+          hudCombo.classList.add("combo-hot");
+        } else {
+          hudCombo.classList.remove("combo-hot");
+        }
+      }
+
+      function startNewGame() {
+        audio.ensureContext();
+        state.mode = "playing";
+        state.score = 0;
+        state.level = 1;
+        state.lives = 3;
+        state.comboCount = 0;
+        state.multiplier = 1;
+        state.maxMultiplier = 1;
+        state.comboTimer = 0;
+        state.wideTimer = 0;
+        state.scoreSavedThisRun = false;
+
+        paddle.w = paddle.baseW;
+        paddle.targetW = paddle.baseW;
+        paddle.x = (W - paddle.w) / 2;
+
+        particles = [];
+        shockwaves = [];
+        floatingTexts = [];
+        powerups = [];
+
+        buildStageBricks(1);
+        balls = [createAttachedBall()];
+
+        scoreSubmitBox.classList.remove("visible");
+        gameOverlay.classList.add("hidden");
+        pauseBtn.textContent = "暂停 (P)";
+        updateHud();
+      }
+
+      function launchAttachedBalls() {
+        let launched = false;
+        for (const b of balls) {
+          if (b.attached) {
+            b.attached = false;
+            const offset = ((Math.random() - 0.5) * 0.42);
+            b.vx = Math.sin(offset) * b.speed;
+            b.vy = -Math.cos(offset) * b.speed;
+            sanitizeBallVelocity(b);
+            launched = true;
+          }
+        }
+        if (launched) {
+          audio.launch();
+        }
+      }
+
+      function togglePause() {
+        if (state.mode === "playing") {
+          state.mode = "paused";
+          overlayTitle.textContent = "系统已暂停 · PAUSED";
+          overlayDesc.innerHTML = "按 <strong>P</strong> 键或点击下方按钮返回霓虹战场。";
+          scoreSubmitBox.classList.remove("visible");
+          startBtn.textContent = "继续游戏 (RESUME)";
+          gameOverlay.classList.remove("hidden");
+          pauseBtn.textContent = "继续 (P)";
+        } else if (state.mode === "paused") {
+          state.mode = "playing";
+          gameOverlay.classList.add("hidden");
+          pauseBtn.textContent = "暂停 (P)";
+        }
+      }
+
+      function triggerGameOver() {
+        state.mode = "gameover";
+        audio.gameOver();
+        overlayTitle.textContent = "矩阵失守 · GAME OVER";
+        overlayDesc.innerHTML = "能量核已耗尽！可将你的战绩写入本地最高分排行榜，或立即重开一局。";
+        finalStatsText.textContent = `本局得分：${state.score.toLocaleString()} · 到达关卡：${state.level} · 最高倍率：x${state.maxMultiplier}`;
+        scoreSubmitBox.classList.add("visible");
+        saveScoreBtn.disabled = false;
+        saveScoreBtn.textContent = "写入排行榜";
+        startBtn.textContent = "再来一局 (RETRY)";
+        gameOverlay.classList.remove("hidden");
+      }
+
+      function submitCurrentScore() {
+        if (state.scoreSavedThisRun) return;
+        const cleanName = (playerNameInput.value || "").trim().toUpperCase() || "NEON-ACE";
+        const now = new Date();
+        const dateStr = `${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        saveLeaderboardEntry({
+          name: cleanName.slice(0, 12),
+          score: state.score,
+          maxCombo: state.maxMultiplier,
+          level: state.level,
+          date: dateStr
+        });
+        state.scoreSavedThisRun = true;
+        saveScoreBtn.disabled = true;
+        saveScoreBtn.textContent = "✓ 已记录";
+        renderLeaderboard();
+      }
+
+      // =========================================================================
+      // 11. 输入事件绑定
+      // =========================================================================
+      function updatePaddleFromPointer(clientX) {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        const scaleX = W / rect.width;
+        const canvasX = (clientX - rect.left) * scaleX;
+        const prevX = paddle.x;
+        paddle.x = Math.max(0, Math.min(W - paddle.w, canvasX - paddle.w / 2));
+        paddle.vx = (paddle.x - prevX) * 30;
+      }
+
+      canvas.addEventListener("mousemove", (e) => {
+        if (state.mode === "playing") {
+          updatePaddleFromPointer(e.clientX);
+        }
+      });
+
+      // 悬停即玩：鼠标移入画布区自动开局/继续，移出自动暂停（嵌在 PDF 站首页用）
+      const stageWrap = document.querySelector(".canvas-wrap");
+      stageWrap.addEventListener("mouseenter", () => {
+        audio.ensureContext();
+        if (state.mode === "menu") {
+          startNewGame();
+          launchAttachedBalls();
+        } else if (state.mode === "paused") {
+          togglePause();
+        }
+      });
+      canvas.addEventListener("mousemove", (e) => {
+        if (state.mode === "menu") {
+          audio.ensureContext();
+          startNewGame();
+          launchAttachedBalls();
+        }
+      });
+      document.documentElement.addEventListener("mouseleave", () => {
+        if (state.mode === "playing") togglePause();
+      });
+      document.addEventListener("mouseout", (e) => {
+        if (!e.relatedTarget && state.mode === "playing") togglePause();
+      });
+
+      canvas.addEventListener("mousedown", (e) => {
+        audio.ensureContext();
+        if (state.mode === "playing") {
+          updatePaddleFromPointer(e.clientX);
+          launchAttachedBalls();
+        }
+      });
+
+      canvas.addEventListener("touchmove", (e) => {
+        if (state.mode === "playing" && e.touches.length > 0) {
+          e.preventDefault();
+          updatePaddleFromPointer(e.touches[0].clientX);
+        }
+      }, { passive: false });
+
+      canvas.addEventListener("touchstart", (e) => {
+        audio.ensureContext();
+        if (state.mode === "playing" && e.touches.length > 0) {
+          updatePaddleFromPointer(e.touches[0].clientX);
+          launchAttachedBalls();
+        }
+      }, { passive: true });
+
+      window.addEventListener("keydown", (e) => {
+        if (document.activeElement === playerNameInput) {
+          if (e.key === "Enter") submitCurrentScore();
+          return;
+        }
+
+        if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = true;
+        if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = true;
+
+        if (e.code === "Space") {
+          e.preventDefault();
+          audio.ensureContext();
+          if (state.mode === "playing") {
+            launchAttachedBalls();
+          } else if (state.mode === "menu" || state.mode === "gameover") {
+            startNewGame();
+          }
+        }
+
+        if (e.key === "p" || e.key === "P") {
+          togglePause();
+        }
+      });
+
+      window.addEventListener("keyup", (e) => {
+        if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = false;
+        if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = false;
+      });
+
+      startBtn.addEventListener("click", () => {
+        audio.ensureContext();
+        if (state.mode === "paused") {
+          togglePause();
+        } else {
+          startNewGame();
+          launchAttachedBalls();
+        }
+      });
+
+      pauseBtn.addEventListener("click", () => togglePause());
+
+      muteBtn.addEventListener("click", () => {
+        const muted = audio.toggleMute();
+        muteBtn.textContent = muted ? "🔇 合成音效: 关" : "🔊 合成音效: 开";
+      });
+
+      stressTestBtn.addEventListener("click", () => {
+        const wasMuted = audio.muted;
+        audio.muted = true; // 自检高速模拟期间静音避免爆发轰鸣
+        const res = window.__cyberBreakoutTest.runCollisionStressSuite();
+        audio.muted = wasMuted;
+
+        const allPass =
+          res.horizontalTrapRecovered &&
+          res.wallPaddlePinchEscaped &&
+          res.twoBrickSeamCleanBounce &&
+          res.highSpeedMultiBallNoStuck &&
+          !res.anyBallOutOfBoundsOrNaN &&
+          !res.anyZeroVyBall;
+
+        const d = res.diagnosticsAfterStress;
+        statusBannerText.style.color = allPass ? "#39ff14" : "#ff2a85";
+        statusBannerText.textContent = allPass
+          ? `✅ 防卡死自检全通过 | 水平死角修正:${d.antiHorizontalCorrections} · 墙缝防夹:${d.antiPinchCorrections} · 砖缝单次反射:${d.seamSingleResolutions} · 子步:${d.substepsRun} · 0卡死/0穿模`
+          : `❌ 自检发现异常: ${JSON.stringify(res)}`;
+      });
+
+      saveScoreBtn.addEventListener("click", () => submitCurrentScore());
+
+      clearLbBtn.addEventListener("click", () => {
+        clearLeaderboard();
+        state.bestScore = 0;
+        renderLeaderboard();
+        updateHud();
+      });
+
+      // =========================================================================
+      // 12. 自动化碰撞压力测试与诊断接口 (供测试验证零碰撞卡死 Bug)
+      // =========================================================================
+      window.__cyberBreakoutTest = {
+        getState: () => ({
+          mode: state.mode,
+          score: state.score,
+          level: state.level,
+          lives: state.lives,
+          comboCount: state.comboCount,
+          multiplier: state.multiplier,
+          wideTimer: state.wideTimer,
+          paddleWidth: paddle.w,
+          ballCount: balls.length,
+          brickCount: bricks.length,
+          particleCount: particles.length,
+          powerupCount: powerups.length,
+          diagnostics: { ...state.physicsDiagnostics },
+          balls: balls.map((b) => ({
+            x: +b.x.toFixed(2),
+            y: +b.y.toFixed(2),
+            vx: +b.vx.toFixed(2),
+            vy: +b.vy.toFixed(2),
+            attached: b.attached
+          }))
+        }),
+        spawnTestPowerup: (type = "MULTIBALL") => {
+          powerups.push({
+            x: paddle.x + paddle.w / 2,
+            y: paddle.y - 45,
+            w: 94,
+            h: 24,
+            vy: 150,
+            type,
+            phase: 0
+          });
+        },
+        // 极端边界碰撞压力测试：模拟水平死角球、墙与挡板夹角挤压、两砖接缝正撞、20球并发高速反弹
+        runCollisionStressSuite: () => {
+          const prevMode = state.mode;
+          const prevBestScore = state.bestScore;
+          startNewGame();
+          launchAttachedBalls();
+
+          const report = {
+            horizontalTrapRecovered: false,
+            wallPaddlePinchEscaped: false,
+            twoBrickSeamCleanBounce: false,
+            highSpeedMultiBallNoStuck: false,
+            anyBallOutOfBoundsOrNaN: false,
+            anyZeroVyBall: false
+          };
+
+          // 用例 1：注入纯水平速度球 (vy = 0)，验证防水平死循环纠正
+          const b0 = balls[0];
+          b0.x = 120;
+          b0.y = 320;
+          b0.vx = 450;
+          b0.vy = 0;
+          sanitizeBallVelocity(b0);
+          report.horizontalTrapRecovered = Math.abs(b0.vy) >= b0.speed * (MIN_VY_RATIO - 0.01);
+
+          // 用例 2：墙角与加长挡板极限夹挤 (球被夹在左墙 x=3 与挡板 x=0 内部)
+          paddle.x = 0;
+          b0.x = 3;
+          b0.y = paddle.y + 4;
+          b0.vx = -380;
+          b0.vy = 120;
+          stepSingleBallSubstep(b0, 0.004);
+          report.wallPaddlePinchEscaped = b0.y < paddle.y && b0.vy < 0 && b0.x >= b0.r;
+
+          // 用例 3：选取最底排相邻两块砖块（下方无遮挡），正对中间接缝垂直向上高速撞击，验证 vy 单次翻转向下反弹且不穿模
+          let bottomPair = null;
+          const maxBrickY = Math.max(...bricks.map((b) => b.y));
+          const bottomRow = bricks.filter((b) => Math.abs(b.y - maxBrickY) < 1).sort((a, b) => a.x - b.x);
+          for (let i = 0; i < bottomRow.length - 1; i++) {
+            const gapBetween = bottomRow[i + 1].x - (bottomRow[i].x + bottomRow[i].w);
+            if (gapBetween < BALL_RADIUS * 2) {
+              bottomPair = [bottomRow[i], bottomRow[i + 1]];
+              break;
+            }
+          }
+          if (bottomPair) {
+            const [leftBrick, rightBrick] = bottomPair;
+            const seamX = (leftBrick.x + leftBrick.w + rightBrick.x) / 2;
+            const targetY = leftBrick.y + leftBrick.h + b0.r - 2.2;
+            b0.x = seamX;
+            b0.y = targetY;
+            b0.vx = 0;
+            b0.vy = -420;
+            stepSingleBallSubstep(b0, 0.002);
+            report.twoBrickSeamCleanBounce = b0.vy > 0;
+          }
+
+          // 用例 4：触发三球分裂 + 加长挡板，连续高倍速推进 1200 帧 (20秒等效物理时长)，全自动接球观察是否出现卡死/穿墙/NaN
+          activatePowerup("WIDEPADDLE", paddle.x + paddle.w / 2, paddle.y);
+          activatePowerup("MULTIBALL", paddle.x + paddle.w / 2, paddle.y);
+          activatePowerup("MULTIBALL", paddle.x + paddle.w / 2, paddle.y);
+
+          const stuckTracker = new Map();
+          let stuckDetected = false;
+
+          for (let frame = 0; frame < 1200; frame++) {
+            // 自动让挡板追踪最低的球，保持高密度碰撞
+            if (balls.length > 0) {
+              let lowest = balls[0];
+              for (const b of balls) {
+                if (b.y > lowest.y) lowest = b;
+              }
+              paddle.x = Math.max(0, Math.min(W - paddle.w, lowest.x - paddle.w / 2));
+              if (lowest.attached) launchAttachedBalls();
+            }
+
+            updateGame(1 / 60);
+
+            for (let idx = 0; idx < balls.length; idx++) {
+              const b = balls[idx];
+              if (!Number.isFinite(b.x) || !Number.isFinite(b.y) ||
+                  b.x < -2 || b.x > W + 2 || b.y < -2) {
+                report.anyBallOutOfBoundsOrNaN = true;
+              }
+              if (!b.attached && Math.abs(b.vy) < b.speed * (MIN_VY_RATIO - 0.03)) {
+                report.anyZeroVyBall = true;
+              }
+
+              // 检查球是否在原地微幅死震荡超过 45 帧
+              const prev = stuckTracker.get(b);
+              if (prev) {
+                const moved = Math.hypot(b.x - prev.x, b.y - prev.y);
+                if (!b.attached && moved < 1.0) {
+                  prev.stillFrames += 1;
+                  if (prev.stillFrames > 45) stuckDetected = true;
+                } else {
+                  prev.x = b.x;
+                  prev.y = b.y;
+                  prev.stillFrames = 0;
+                }
+              } else {
+                stuckTracker.set(b, { x: b.x, y: b.y, stillFrames: 0 });
+              }
+            }
+          }
+
+          report.highSpeedMultiBallNoStuck = !stuckDetected && !report.anyBallOutOfBoundsOrNaN && !report.anyZeroVyBall;
+          report.diagnosticsAfterStress = { ...state.physicsDiagnostics };
+
+          // 测完重置回干净的可玩开局状态，方便用户直接上手试玩
+          state.bestScore = prevBestScore;
+          if (prevMode === "menu") {
+            state.mode = "menu";
+            state.score = 0;
+            state.level = 1;
+            state.lives = 3;
+            resetCombo();
+            state.wideTimer = 0;
+            paddle.w = paddle.baseW;
+            paddle.targetW = paddle.baseW;
+            paddle.x = (W - paddle.w) / 2;
+            particles = [];
+            shockwaves = [];
+            floatingTexts = [];
+            powerups = [];
+            buildStageBricks(1);
+            balls = [createAttachedBall()];
+            overlayTitle.textContent = "赛博霓虹弹球";
+            startBtn.textContent = "启动霓虹矩阵 (START)";
+            scoreSubmitBox.classList.remove("visible");
+            gameOverlay.classList.remove("hidden");
+            updateHud();
+          }
+
+          return report;
+        }
+      };
+
+      // =========================================================================
+      // 13. 启动渲染主循环
+      // =========================================================================
+      renderLeaderboard();
+      buildStageBricks(1);
+      balls = [createAttachedBall()];
+      updateHud();
+
+      let lastTime = performance.now();
+      function frameLoop(now) {
+        const rawDt = (now - lastTime) / 1000;
+        lastTime = now;
+        const dt = Math.min(0.033, Math.max(0.001, rawDt));
+
+        updateGame(dt);
+        renderGame();
+        requestAnimationFrame(frameLoop);
+      }
+      requestAnimationFrame(frameLoop);
+    })();
+  </script>
+</body>
+</html>
