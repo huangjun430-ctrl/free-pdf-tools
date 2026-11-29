@@ -147,11 +147,11 @@
         .game-frame-wrap.playing .game-cover { opacity: 0; pointer-events: none; }
       </style>
       <section class="game-section" aria-label="Breakout Game">
-        <h2 class="game-heading">🎮 休息一下 · 赛博霓虹弹球</h2>
-        <p class="game-sub">鼠标移进来就开玩，不用点开 · 移开自动暂停 · 手机点 START 开始</p>
+        <h2 class="game-heading">🎮 Take a Break · Cyber Neon Breakout</h2>
+        <p class="game-sub">Hover to play, no click needed · Move away to auto-pause · On mobile, tap START</p>
         <div class="game-frame-wrap" id="gameFrameWrap">
-          <iframe id="breakoutFrame" src="breakout.html" title="赛博霓虹弹球打砖块" loading="lazy" scrolling="no"></iframe>
-          <div class="game-cover"><span>🎮 鼠标移进来就开玩</span></div>
+          <iframe id="breakoutFrame" src="breakout.html" title="Cyber Neon Breakout" loading="lazy" scrolling="no"></iframe>
+          <div class="game-cover"><span>🎮 Hover to play</span></div>
         </div>
       </section>
 
@@ -204,7 +204,7 @@
   <script src="assets/i18n.js"></script>
   <script src="assets/main.js"></script>
   <script>
-    // 悬停即玩的打砖块：鼠标进出切换遮罩，iframe 高度跟随游戏内容自适应
+    // Hover-to-play Breakout: the overlay toggles on mouse enter/leave, and the iframe height follows the game content.
     (function () {
       var wrap = document.getElementById("gameFrameWrap");
       var frame = document.getElementById("breakoutFrame");

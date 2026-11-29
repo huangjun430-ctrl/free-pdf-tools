@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>赛博霓虹弹球打砖块 · CYBER NEON BREAKOUT</title>
+  <title>Cyber Neon Breakout</title>
   <style>
     :root {
       --bg-deep: #05060f;
@@ -455,26 +455,26 @@
     <div class="stage-card">
       <div class="hud-bar">
         <div class="hud-item">
-          <span class="hud-label">SCORE 得分</span>
+          <span class="hud-label">SCORE</span>
           <span class="hud-value" id="hudScore">0</span>
         </div>
         <div class="hud-item">
-          <span class="hud-label">COMBO 连击倍数</span>
+          <span class="hud-label">COMBO</span>
           <span class="hud-value" id="hudCombo">x1</span>
           <div class="combo-meter-track">
             <div class="combo-meter-fill" id="comboMeterFill"></div>
           </div>
         </div>
         <div class="hud-item">
-          <span class="hud-label">HIGH 最高纪录</span>
+          <span class="hud-label">BEST</span>
           <span class="hud-value" id="hudBest">0</span>
         </div>
         <div class="hud-item">
-          <span class="hud-label">STAGE 关卡</span>
+          <span class="hud-label">STAGE</span>
           <span class="hud-value" id="hudLevel">1</span>
         </div>
         <div class="hud-item">
-          <span class="hud-label">CORES 能量核</span>
+          <span class="hud-label">LIVES</span>
           <span class="hud-value lives" id="hudLives">♥♥♥</span>
         </div>
       </div>
@@ -483,21 +483,21 @@
         <canvas id="gameCanvas" width="800" height="600"></canvas>
 
         <div class="overlay" id="gameOverlay">
-          <div class="glitch-title" id="overlayTitle">赛博霓虹弹球</div>
+          <div class="glitch-title" id="overlayTitle">CYBER NEON BREAKOUT</div>
           <p class="subtitle" id="overlayDesc">
-            把鼠标移进来就开玩，球自动发射；移动鼠标操控霓虹挡板，移开自动暂停。<br />
-            也可以按 <strong>← / → / A / D</strong> 移动、<strong>空格键</strong>发射。连续击碎砖块叠加最高 <strong>x8 连击倍率</strong>，接住掉落胶囊解锁超能武装！
+            Hover to play — the ball launches automatically. Move the mouse to control the paddle; move away to auto-pause.<br />
+            Or use <strong>← / → / A / D</strong> to move and <strong>Space</strong> to launch. Chain brick hits for up to <strong>x8 combo</strong>, and catch falling capsules to unlock power-ups!
           </p>
 
           <div class="feature-badges" id="overlayBadges">
-            <span class="badge">⚡ 三球分裂道具</span>
-            <span class="badge lime">⇔ 加长挡板道具</span>
-            <span class="badge pink">🔥 动态连击音阶 + 粒子爆破</span>
+            <span class="badge">⚡ Triple-Ball Power-up</span>
+            <span class="badge lime">⇔ Wide Paddle Power-up</span>
+            <span class="badge pink">🔥 Dynamic Combo Pitch + Particle Bursts</span>
           </div>
 
           <div class="score-submit-box" id="scoreSubmitBox">
             <div style="font-size:13px;color:#ffbe0b;font-weight:700;" id="finalStatsText">
-              本局得分：0 · 最高连击：x1
+              Score: 0 · Best Combo: x1
             </div>
             <div class="score-submit-row">
               <input
@@ -505,25 +505,25 @@
                 id="playerNameInput"
                 class="callsign-input"
                 maxlength="12"
-                placeholder="输入代号"
+                placeholder="Enter callsign"
                 value="NEON-ACE"
               />
-              <button type="button" id="saveScoreBtn" style="padding:8px 16px;font-size:13px;">写入排行榜</button>
+              <button type="button" id="saveScoreBtn" style="padding:8px 16px;font-size:13px;">Save to Leaderboard</button>
             </div>
           </div>
 
           <div class="btn-row">
-            <button type="button" id="startBtn">启动霓虹矩阵 (START)</button>
+            <button type="button" id="startBtn">START THE NEON MATRIX</button>
           </div>
         </div>
       </div>
 
       <div class="toolbar-bottom">
-        <span id="statusBannerText">操作：鼠标 / 触控跟随 · 方向键移动 · 空格发射 · P 暂停</span>
+        <span id="statusBannerText">Controls: mouse / touch to follow · arrow keys to move · Space to launch · P to pause</span>
         <div class="toolbar-controls">
-          <button type="button" class="secondary" id="stressTestBtn">🧪 碰撞防卡死自检</button>
-          <button type="button" class="secondary" id="pauseBtn">暂停 (P)</button>
-          <button type="button" class="secondary" id="muteBtn">🔊 合成音效: 开</button>
+          <button type="button" class="secondary" id="stressTestBtn">🧪 Anti-Stuck Self-Test</button>
+          <button type="button" class="secondary" id="pauseBtn">Pause (P)</button>
+          <button type="button" class="secondary" id="muteBtn">🔊 Synth Sound: On</button>
         </div>
       </div>
     </div>
@@ -532,31 +532,31 @@
     <aside class="side-panel">
       <div class="panel-box">
         <div class="panel-header">
-          <span class="panel-title">🏆 本地最高分排行榜</span>
-          <button type="button" class="secondary" id="clearLbBtn" style="padding:4px 9px;font-size:11px;">清空</button>
+          <span class="panel-title">🏆 Local Leaderboard</span>
+          <button type="button" class="secondary" id="clearLbBtn" style="padding:4px 9px;font-size:11px;">Clear</button>
         </div>
         <ul class="leaderboard-list" id="leaderboardList"></ul>
       </div>
 
       <div class="panel-box">
         <div class="panel-header">
-          <span class="panel-title">⚡ 赛博武装与机制</span>
+          <span class="panel-title">⚡ Power-ups & Mechanics</span>
         </div>
         <div class="legend-list">
           <div class="legend-item">
-            <span class="pill-cyan">【三球分裂 MULTI×3】</span><br />
-            青色胶囊：立即将场上所有能量球一分为三，扇形散射清屏！
+            <span class="pill-cyan">[TRIPLE BALL · MULTI×3]</span><br />
+            Cyan capsule: splits every ball on the field into three, fanning out to clear the screen!
           </div>
           <div class="legend-item">
-            <span class="pill-lime">【加长挡板 WIDE-PAD】</span><br />
-            莹绿胶囊：霓虹挡板宽度扩展至 <strong>165%</strong>，持续 12 秒（可叠加刷新）。
+            <span class="pill-lime">[WIDE PADDLE]</span><br />
+            Green capsule: widens the paddle to <strong>165%</strong> for 12 seconds (refreshable).
           </div>
           <div class="legend-item">
-            <span class="pill-amber">【连击倍数系统 COMBO】</span><br />
-            每次命中砖块充能连击槽，连击越高得分倍率越高（最高 <strong>x8</strong>），合成器音阶随连击实时升调！
+            <span class="pill-amber">[COMBO SYSTEM]</span><br />
+            Every brick hit charges the combo meter — higher combo, higher score multiplier (up to <strong>x8</strong>), and the synth pitch rises with your combo!
           </div>
           <div class="legend-item">
-            <strong>【装甲砖块】</strong> 银紫重装砖块需多次轰击，击破爆出双倍霓虹粒子与更高道具掉率。
+            <strong>[ARMORED BRICKS]</strong> Silver-violet heavy bricks take multiple hits; breaking one bursts double neon particles and drops power-ups more often.
           </div>
         </div>
       </div>
@@ -732,9 +732,9 @@
           const raw = localStorage.getItem(LB_STORAGE_KEY);
           if (!raw) {
             const seed = [
-              { name: "CYBER-ZERO", score: 4800, maxCombo: 6, level: 3, date: "预设纪录" },
-              { name: "NEON-PULSE", score: 2650, maxCombo: 4, level: 2, date: "预设纪录" },
-              { name: "SYNTH-WAVE", score: 1200, maxCombo: 3, level: 1, date: "预设纪录" }
+              { name: "CYBER-ZERO", score: 4800, maxCombo: 6, level: 3, date: "Seed Record" },
+              { name: "NEON-PULSE", score: 2650, maxCombo: 4, level: 2, date: "Seed Record" },
+              { name: "SYNTH-WAVE", score: 1200, maxCombo: 3, level: 1, date: "Seed Record" }
             ];
             localStorage.setItem(LB_STORAGE_KEY, JSON.stringify(seed));
             return seed;
@@ -867,7 +867,7 @@
         hudBest.textContent = state.bestScore.toLocaleString();
 
         if (list.length === 0) {
-          leaderboardList.innerHTML = `<li class="empty-lb">暂无特工战绩，等你创造纪录！</li>`;
+          leaderboardList.innerHTML = `<li class="empty-lb">No records yet — set the first one!</li>`;
           return;
         }
 
@@ -875,7 +875,7 @@
           .map((item, idx) => {
             const topClass = idx < 3 ? `top-${idx + 1}` : "";
             const safeName = String(item.name || "AGENT").replace(/[<>&"']/g, "");
-            const sub = `关卡 ${item.level || 1} · 最高 x${item.maxCombo || 1} · ${item.date || ""}`;
+            const sub = `Stage ${item.level || 1} · Best x${item.maxCombo || 1} · ${item.date || ""}`;
             return `
               <li class="lb-row ${topClass}">
                 <span class="lb-rank">#${idx + 1}</span>
@@ -1044,7 +1044,7 @@
       function activatePowerup(type, px, py) {
         if (type === "MULTIBALL") {
           audio.powerupMultiBall();
-          addFloatingText(px, py - 12, "⚡ 三球分裂!", "#00f5ff", 1.25);
+          addFloatingText(px, py - 12, "⚡ TRIPLE BALL!", "#00f5ff", 1.25);
 
           // 若当前只有吸附在挡板上的球，先自动发射它再分裂
           balls.forEach((b) => {
@@ -1083,7 +1083,7 @@
           audio.powerupWidePaddle();
           state.wideTimer = state.wideMaxTime;
           paddle.targetW = Math.round(paddle.baseW * 1.65);
-          addFloatingText(px, py - 12, "⇔ 加长挡板!", "#39ff14", 1.25);
+          addFloatingText(px, py - 12, "⇔ WIDE PADDLE!", "#39ff14", 1.25);
           spawnBrickExplosion(px, py, "#39ff14", 22, true);
         }
       }
@@ -1439,7 +1439,7 @@
           }
         }
 
-        // 检查关卡清空 -> 晋级下一关
+        // 检查关卡Clear -> 晋级下一关
         if (bricks.length === 0) {
           state.level += 1;
           state.score += 500 * state.level;
@@ -1618,7 +1618,7 @@
           ctx.font = "bold 12px 'Segoe UI', 'Microsoft YaHei', sans-serif";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.fillText(isMulti ? "⚡三球分裂" : "⇔加长挡板", 0, 0.5);
+          ctx.fillText(isMulti ? "⚡TRIPLE BALL" : "⇔WIDE PADDLE", 0, 0.5);
           ctx.restore();
         }
 
@@ -1691,7 +1691,7 @@
           ctx.fillStyle = "rgba(232, 247, 255, 0.82)";
           ctx.font = "13px 'Microsoft YaHei', sans-serif";
           ctx.textAlign = "center";
-          ctx.fillText("点击画面或按 [空格键] 发射能量球", W / 2, H - 86);
+          ctx.fillText("Click or press [Space] to launch the ball", W / 2, H - 86);
           ctx.restore();
         }
 
@@ -1798,7 +1798,7 @@
 
         scoreSubmitBox.classList.remove("visible");
         gameOverlay.classList.add("hidden");
-        pauseBtn.textContent = "暂停 (P)";
+        pauseBtn.textContent = "Pause (P)";
         updateHud();
       }
 
@@ -1822,29 +1822,29 @@
       function togglePause() {
         if (state.mode === "playing") {
           state.mode = "paused";
-          overlayTitle.textContent = "系统已暂停 · PAUSED";
-          overlayDesc.innerHTML = "按 <strong>P</strong> 键或点击下方按钮返回霓虹战场。";
+          overlayTitle.textContent = "PAUSED";
+          overlayDesc.innerHTML = "Press <strong>P</strong> or click the button below to jump back in.";
           scoreSubmitBox.classList.remove("visible");
-          startBtn.textContent = "继续游戏 (RESUME)";
+          startBtn.textContent = "RESUME GAME";
           gameOverlay.classList.remove("hidden");
-          pauseBtn.textContent = "继续 (P)";
+          pauseBtn.textContent = "Resume (P)";
         } else if (state.mode === "paused") {
           state.mode = "playing";
           gameOverlay.classList.add("hidden");
-          pauseBtn.textContent = "暂停 (P)";
+          pauseBtn.textContent = "Pause (P)";
         }
       }
 
       function triggerGameOver() {
         state.mode = "gameover";
         audio.gameOver();
-        overlayTitle.textContent = "矩阵失守 · GAME OVER";
-        overlayDesc.innerHTML = "能量核已耗尽！可将你的战绩写入本地最高分排行榜，或立即重开一局。";
-        finalStatsText.textContent = `本局得分：${state.score.toLocaleString()} · 到达关卡：${state.level} · 最高倍率：x${state.maxMultiplier}`;
+        overlayTitle.textContent = "MATRIX DOWN · GAME OVER";
+        overlayDesc.innerHTML = "Out of lives! Save your score to the local leaderboard, or jump straight into another round.";
+        finalStatsText.textContent = `Score: ${state.score.toLocaleString()} · Reached Stage ${state.level} · Best Multiplier: x${state.maxMultiplier}`;
         scoreSubmitBox.classList.add("visible");
         saveScoreBtn.disabled = false;
-        saveScoreBtn.textContent = "写入排行榜";
-        startBtn.textContent = "再来一局 (RETRY)";
+        saveScoreBtn.textContent = "Save to Leaderboard";
+        startBtn.textContent = "PLAY AGAIN (RETRY)";
         gameOverlay.classList.remove("hidden");
       }
 
@@ -1862,7 +1862,7 @@
         });
         state.scoreSavedThisRun = true;
         saveScoreBtn.disabled = true;
-        saveScoreBtn.textContent = "✓ 已记录";
+        saveScoreBtn.textContent = "✓ Saved";
         renderLeaderboard();
       }
 
@@ -1885,7 +1885,7 @@
         }
       });
 
-      // 悬停即玩：鼠标移入画布区自动开局/继续，移出自动暂停（嵌在 PDF 站首页用）
+      // Hover to play: mouseenter on the canvas area auto-starts/resumes, mouseleave auto-pauses (embedded on the PDF site homepage)
       const stageWrap = document.querySelector(".canvas-wrap");
       stageWrap.addEventListener("mouseenter", () => {
         audio.ensureContext();
@@ -1976,7 +1976,7 @@
 
       muteBtn.addEventListener("click", () => {
         const muted = audio.toggleMute();
-        muteBtn.textContent = muted ? "🔇 合成音效: 关" : "🔊 合成音效: 开";
+        muteBtn.textContent = muted ? "🔇 Synth Sound: Off" : "🔊 Synth Sound: On";
       });
 
       stressTestBtn.addEventListener("click", () => {
@@ -1996,8 +1996,8 @@
         const d = res.diagnosticsAfterStress;
         statusBannerText.style.color = allPass ? "#39ff14" : "#ff2a85";
         statusBannerText.textContent = allPass
-          ? `✅ 防卡死自检全通过 | 水平死角修正:${d.antiHorizontalCorrections} · 墙缝防夹:${d.antiPinchCorrections} · 砖缝单次反射:${d.seamSingleResolutions} · 子步:${d.substepsRun} · 0卡死/0穿模`
-          : `❌ 自检发现异常: ${JSON.stringify(res)}`;
+          ? `✅ Anti-stuck self-test passed | Horizontal-trap fixes: ${d.antiHorizontalCorrections} · Wall-pinch escapes: ${d.antiPinchCorrections} · Seam single-bounces: ${d.seamSingleResolutions} · Substeps: ${d.substepsRun} · 0 stuck / 0 clipping`
+          : `❌ Self-test found an issue: ${JSON.stringify(res)}`;
       });
 
       saveScoreBtn.addEventListener("click", () => submitCurrentScore());
@@ -2173,8 +2173,8 @@
             powerups = [];
             buildStageBricks(1);
             balls = [createAttachedBall()];
-            overlayTitle.textContent = "赛博霓虹弹球";
-            startBtn.textContent = "启动霓虹矩阵 (START)";
+            overlayTitle.textContent = "CYBER NEON BREAKOUT";
+            startBtn.textContent = "START THE NEON MATRIX";
             scoreSubmitBox.classList.remove("visible");
             gameOverlay.classList.remove("hidden");
             updateHud();
