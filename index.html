@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free PDF Tools — 100% Browser-Based, Files Never Leave Your Device</title>
-  <meta name="description" content="Free online PDF tools: PDF to Word, Word to PDF, PDF to Excel, Merge, Compress, Split, and JPG to PDF. Processed locally in your browser with zero uploads." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231a56db'/%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 3v5h5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <title>Free Tools — PDF Tools &amp; AI Image Prompt Builder, 100% Browser-Based</title>
+  <meta name="description" content="Free online tools that run entirely in your browser: PDF to Word, Word to PDF, PDF to Excel, Merge, Compress, Split, JPG to PDF, plus an AI Image Prompt Builder for Midjourney, Stable Diffusion, and DALL·E. No uploads, no sign-up." />
   <link rel="canonical" href="https://huangjun430-ctrl.github.io/free-pdf-tools/" />
-  <meta property="og:title" content="Free PDF Tools — 100% Browser-Based, Files Never Leave Your Device" />
-  <meta property="og:description" content="Free online PDF tools: PDF to Word, Word to PDF, PDF to Excel, Merge, Compress, Split, and JPG to PDF. Processed locally in your browser with zero uploads." />
+  <meta property="og:title" content="Free Tools — PDF Tools &amp; AI Image Prompt Builder, 100% Browser-Based" />
+  <meta property="og:description" content="Free online tools that run entirely in your browser: PDF to Word, Word to PDF, PDF to Excel, Merge, Compress, Split, JPG to PDF, plus an AI Image Prompt Builder for Midjourney, Stable Diffusion, and DALL·E. No uploads, no sign-up." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://huangjun430-ctrl.github.io/free-pdf-tools/" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "Free PDF Tools",
+    "name": "Free Tools",
     "url": "https://huangjun430-ctrl.github.io/free-pdf-tools/"
   }
   </script>
@@ -30,16 +31,11 @@
             <polyline points="14 2 14 8 20 8"/>
           </svg>
         </span>
-        <span data-i18n="siteName">Free PDF Tools</span>
+        <span data-i18n="siteName">Free Tools</span>
       </a>
       <nav class="header-nav" aria-label="Tools">
-        <a class="nav-link" href="pdf-to-word.html" data-i18n="navPdfToWord">PDF to Word</a>
-        <a class="nav-link" href="jpg-to-pdf.html" data-i18n="navJpgToPdf">JPG to PDF</a>
-        <a class="nav-link" href="word-to-pdf.html" data-i18n="navWordToPdf">Word to PDF</a>
-        <a class="nav-link" href="pdf-to-excel.html" data-i18n="navPdfToExcel">PDF to Excel</a>
-        <a class="nav-link" href="merge-pdf.html" data-i18n="navMergePdf">Merge PDF</a>
-        <a class="nav-link" href="compress-pdf.html" data-i18n="navCompressPdf">Compress PDF</a>
-        <a class="nav-link" href="split-pdf.html" data-i18n="navSplitPdf">Split PDF</a>
+        <a class="nav-link" href="#pdf-tools">PDF Tools</a>
+        <a class="nav-link" href="#ai-tools">AI Tools</a>
       </nav>
     </div>
   </header>
@@ -47,12 +43,15 @@
   <main>
     <div class="container">
       <section class="hero">
-        <h1 data-i18n="heroTitle">Free, Fast, Local PDF Tools</h1>
-        <p data-i18n="heroSubtitle">7 essential PDF utilities that run entirely in your browser. No uploads, no accounts, no popups.</p>
+        <h1 data-i18n="heroTitle">Free, Fast, Local Tools</h1>
+        <p data-i18n="heroSubtitle">8 free tools that run entirely in your browser. No uploads, no accounts, no popups.</p>
         <div class="privacy-pill" data-i18n="privacyBadge">🔒 Promise: Your files never leave your computer</div>
       </section>
 
-      <section class="tools-grid" aria-label="PDF Tools">
+      <section id="pdf-tools" class="tool-category" aria-label="PDF Tools">
+        <h2 class="category-title">PDF Tools</h2>
+        <p class="category-desc">Convert, merge, compress, and split PDFs — all in your browser.</p>
+        <div class="tools-grid">
         <a class="tool-card" href="pdf-to-word.html">
           <div class="tool-card-icon" aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -150,10 +149,32 @@
           <p data-i18n="splitDesc">Extract specific page ranges or split a PDF into multiple files every N pages.</p>
           <span class="tool-card-cta" data-i18n="openTool">Open Tool →</span>
         </a>
+        </div>
+      </section>
 
+      <section id="ai-tools" class="tool-category" aria-label="AI Tools">
+        <h2 class="category-title">AI Tools</h2>
+        <p class="category-desc">Prompts and helpers for AI image generation.</p>
+        <div class="tools-grid">
+          <a class="tool-card" href="prompt-builder.html">
+            <div class="tool-card-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>
+                <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/>
+              </svg>
+            </div>
+            <h2>Image Prompt Builder <span class="new-badge">New</span></h2>
+            <p>Build Midjourney, Stable Diffusion, and DALL·E prompts from real examples — image on top, prompt below.</p>
+            <span class="tool-card-cta">Open Tool →</span>
+          </a>
+        </div>
       </section>
 
       <style>
+        .tool-category { margin-top: 30px; }
+        .category-title { font-size: 1.375rem; margin: 0 0 6px; }
+        .category-desc { color: #5b6b82; margin: 0 0 14px; font-size: 14px; }
+        .new-badge { display: inline-block; vertical-align: middle; font-size: 0.7rem; font-weight: 700; color: #ffffff; background: #1a56db; border-radius: 999px; padding: 2px 8px; margin-left: 6px; }
         .game-section { margin: 44px 0 8px; }
         .game-heading { font-size: 22px; margin: 0 0 6px; }
         .game-sub { color: #5b6b82; margin: 0 0 14px; font-size: 14px; }
@@ -191,7 +212,7 @@
         <div class="faq-list">
           <div class="faq-item">
             <h3 class="faq-question" data-i18n="homeFaqQ1">Do I need to sign up or create an account?</h3>
-            <p class="faq-answer" data-i18n="homeFaqA1">No. All 7 tools are ready to use immediately with no sign-up, no login, and no daily limits.</p>
+            <p class="faq-answer" data-i18n="homeFaqA1">No. All 8 tools are ready to use immediately with no sign-up, no login, and no daily limits.</p>
           </div>
           <div class="faq-item">
             <h3 class="faq-question" data-i18n="homeFaqQ2">Are my PDF files uploaded to a server?</h3>
@@ -202,8 +223,8 @@
             <p class="faq-answer" data-i18n="homeFaqA3">Yes. Every tool on this site is 100% free with no paywalls, watermarks, or popups.</p>
           </div>
           <div class="faq-item">
-            <h3 class="faq-question" data-i18n="homeFaqQ4">What PDF tools are included?</h3>
-            <p class="faq-answer" data-i18n="homeFaqA4">You can convert PDF to Word (.docx), convert Word (.docx) to PDF, convert PDF to Excel (.xlsx), merge PDFs, compress PDFs to a target size, split PDFs, and convert JPG/PNG images to PDF.</p>
+            <h3 class="faq-question" data-i18n="homeFaqQ4">What tools are included?</h3>
+            <p class="faq-answer" data-i18n="homeFaqA4">PDF tools: convert PDF to Word (.docx), Word (.docx) to PDF, PDF to Excel (.xlsx), merge PDFs, compress PDFs to a target size, split PDFs, and convert JPG/PNG images to PDF. AI tools: an Image Prompt Builder for Midjourney, Stable Diffusion, and DALL·E prompts.</p>
           </div>
         </div>
       </section>
