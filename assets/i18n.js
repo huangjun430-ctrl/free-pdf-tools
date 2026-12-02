@@ -5,7 +5,7 @@
 
   const TRANSLATIONS = {
     en: {
-      siteName: "Free PDF Tools",
+      siteName: "Free Tools",
       navHome: "Home",
       navPdfToWord: "PDF to Word",
       navPdfToExcel: "PDF to Excel",
@@ -15,10 +15,10 @@
       navJpgToPdf: "JPG to PDF",
       navWordToPdf: "Word to PDF",
 
-      homePageTitle: "Free PDF Tools — 100% Browser-Based, Files Never Leave Your Device",
-      homeMetaDesc: "Free online PDF tools: PDF to Word, PDF to Excel, Merge, Compress, Split, and JPG to PDF. Processed locally in your browser with zero uploads.",
-      heroTitle: "Free, Fast, Local PDF Tools",
-      heroSubtitle: "7 essential PDF utilities that run entirely in your browser. No uploads, no accounts, no popups.",
+      homePageTitle: "Free Tools — PDF Tools & AI Image Prompt Builder, 100% Browser-Based",
+      homeMetaDesc: "Free online tools that run entirely in your browser: PDF to Word, Word to PDF, PDF to Excel, Merge, Compress, Split, JPG to PDF, plus an AI Image Prompt Builder for Midjourney, Stable Diffusion, and DALL·E. No uploads, no sign-up.",
+      heroTitle: "Free, Fast, Local Tools",
+      heroSubtitle: "8 free tools that run entirely in your browser. No uploads, no accounts, no popups.",
       privacyBadge: "🔒 Promise: Your files never leave your computer",
       openTool: "Open Tool →",
 
@@ -71,7 +71,7 @@
       errGeneric: "Processing failed: {msg}",
 
       // Tool 1: PDF to Word
-      wordPageTitle: "PDF to Word (.docx) — Free PDF Tools",
+      wordPageTitle: "PDF to Word (.docx) — Free Tools",
       wordMetaDesc: "Convert PDF text and basic paragraphs to an editable Word (.docx) document directly in your browser.",
       wordTitle: "PDF to Word",
       wordDesc: "Extract text from PDF into an editable .docx document (preserves text and basic paragraphs; complex layouts are simplified).",
@@ -84,7 +84,7 @@
       wordDownloadBtn: "Download Word (.docx)",
 
       // Tool 2: PDF to Excel
-      excelPageTitle: "PDF to Excel (.xlsx) — Free PDF Tools",
+      excelPageTitle: "PDF to Excel (.xlsx) — Free Tools",
       excelMetaDesc: "Extract tabular text from PDF files into an Excel (.xlsx) spreadsheet locally in your browser.",
       excelTitle: "PDF to Excel",
       excelDesc: "Extract rows and columns from text-based PDFs into an .xlsx Excel spreadsheet.",
@@ -102,7 +102,7 @@
       excelDownloadBtn: "Download Excel (.xlsx)",
 
       // Tool 3: Merge PDF
-      mergePageTitle: "Merge PDF — Free PDF Tools",
+      mergePageTitle: "Merge PDF — Free Tools",
       mergeMetaDesc: "Combine multiple PDF files into one PDF in any order, locally in your browser.",
       mergeTitle: "Merge PDF",
       mergeDesc: "Upload multiple PDFs, drag to reorder them, and combine them into a single PDF file.",
@@ -115,7 +115,7 @@
       mergeDownloadBtn: "Download Merged PDF",
 
       // Tool 4: Compress PDF
-      compressPageTitle: "Compress PDF — Free PDF Tools",
+      compressPageTitle: "Compress PDF — Free Tools",
       compressMetaDesc: "Compress PDF files locally in your browser with target size presets (100KB, 500KB, 1MB, or custom).",
       compressTitle: "Compress PDF",
       compressDesc: "Shrink PDF file size toward a chosen target (100KB / 500KB / 1MB / custom; rasterizes pages when needed to reach strict targets).",
@@ -134,7 +134,7 @@
       compressDownloadBtn: "Download Compressed PDF",
 
       // Tool 5: Split PDF
-      splitPageTitle: "Split PDF — Free PDF Tools",
+      splitPageTitle: "Split PDF — Free Tools",
       splitMetaDesc: "Split PDF files by page ranges or every N pages directly in your browser.",
       splitTitle: "Split PDF",
       splitDesc: "Extract specific page ranges or split a PDF into multiple files every N pages.",
@@ -155,7 +155,7 @@
       splitDownloadSingle: "Download Split PDF",
 
       // Tool 6: JPG to PDF
-      jpgPageTitle: "JPG to PDF — Free PDF Tools",
+      jpgPageTitle: "JPG to PDF — Free Tools",
       jpgMetaDesc: "Convert multiple JPG or PNG images into a single PDF with custom page size and ordering.",
       jpgTitle: "JPG to PDF",
       jpgDesc: "Combine multiple JPG / PNG images into a PDF with custom ordering, page size, and margins.",
@@ -182,13 +182,13 @@
       faqHeading: "Frequently Asked Questions",
 
       homeFaqQ1: "Do I need to sign up or create an account?",
-      homeFaqA1: "No. All 7 tools are ready to use immediately with no sign-up, no login, and no daily limits.",
+      homeFaqA1: "No. All 8 tools are ready to use immediately with no sign-up, no login, and no daily limits.",
       homeFaqQ2: "Are my PDF files uploaded to a server?",
       homeFaqA2: "Never. All parsing, conversion, merging, splitting, and compression run locally in your browser memory—your files never leave your device.",
       homeFaqQ3: "Are these online PDF tools completely free?",
       homeFaqA3: "Yes. Every tool on this site is 100% free with no paywalls, watermarks, or popups.",
-      homeFaqQ4: "What PDF tools are included?",
-      homeFaqA4: "You can convert PDF to Word (.docx), convert Word (.docx) to PDF, convert PDF to Excel (.xlsx), merge PDFs, compress PDFs to a target size, split PDFs, and convert JPG/PNG images to PDF.",
+      homeFaqQ4: "What tools are included?",
+      homeFaqA4: "PDF tools: convert PDF to Word (.docx), Word (.docx) to PDF, PDF to Excel (.xlsx), merge PDFs, compress PDFs to a target size, split PDFs, and convert JPG/PNG images to PDF. AI tools: an Image Prompt Builder for Midjourney, Stable Diffusion, and DALL·E prompts.",
 
       wordFaqQ1: "Does this tool output an editable Word (.docx) document?",
       wordFaqA1: "Yes. It extracts text and basic paragraphs from your PDF into a standard .docx file you can edit in Microsoft Word, Google Docs, or WPS.",
