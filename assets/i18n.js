@@ -15,10 +15,10 @@
       navJpgToPdf: "JPG to PDF",
       navWordToPdf: "Word to PDF",
 
-      homePageTitle: "Free Tools — PDF Tools & AI Image Prompt Builder, 100% Browser-Based",
-      homeMetaDesc: "Free online tools that run entirely in your browser: PDF to Word, Word to PDF, PDF to Excel, Merge, Compress, Split, JPG to PDF, plus an AI Image Prompt Builder for Midjourney, Stable Diffusion, and DALL·E. No uploads, no sign-up.",
+      homePageTitle: "Free Tools — PDF Tools, Background Remover, Math Solver & Text to Speech, 100% Browser-Based",
+      homeMetaDesc: "Free online tools that run entirely in your browser: PDF to Word, Word to PDF, PDF to Excel, Merge, Compress, Split, JPG to PDF, plus a Background Remover, Math Solver, and Text to Speech. No uploads, no sign-up.",
       heroTitle: "Free, Fast, Local Tools",
-      heroSubtitle: "8 free tools that run entirely in your browser. No uploads, no accounts, no popups.",
+      heroSubtitle: "10 free tools that run entirely in your browser. No uploads, no accounts, no popups.",
       privacyBadge: "🔒 Promise: Your files never leave your computer",
       openTool: "Open Tool →",
 
@@ -27,7 +27,7 @@
       trustFreeTitle: "Truly Free",
       trustFreeDesc: "No sign-up walls, no daily limits, and no pay-to-download tricks.",
       trustFastTitle: "Open-Source Powered",
-      trustFastDesc: "Built with proven browser libraries including pdf.js, pdf-lib, SheetJS, jsPDF, and Mammoth.",
+      trustFastDesc: "Built with proven browser libraries including pdf.js, pdf-lib, SheetJS, jsPDF, Mammoth, Nerdamer, and @imgly/background-removal.",
 
       footerPromise: "🔒 Privacy Promise: All files are processed locally in your browser and never leave your device.",
       footerNote: "Pure static site · Zero uploads · Zero tracking",
@@ -157,6 +157,12 @@
       // Tool 6: JPG to PDF
       jpgPageTitle: "JPG to PDF — Free Tools",
       jpgMetaDesc: "Convert multiple JPG or PNG images into a single PDF with custom page size and ordering.",
+      backgroundRemoverPageTitle: "Background Remover — Free Tools",
+      backgroundRemoverMetaDesc: "Remove the background from any photo in your browser with AI. Free, no sign-up, no upload — the model runs locally and your image never leaves your device.",
+      mathSolverPageTitle: "Math Solver — Free Tools",
+      mathSolverMetaDesc: "Free online math solver: solve equations, simplify, factor, differentiate, integrate, and plot — in your browser, no sign-up, no upload.",
+      ttsPageTitle: "Text to Speech — Free Tools",
+      ttsMetaDesc: "Free text to speech in your browser: paste any text and listen with natural voices. No sign-up, no upload, no cost.",
       jpgTitle: "JPG to PDF",
       jpgDesc: "Combine multiple JPG / PNG images into a PDF with custom ordering, page size, and margins.",
       jpgOptPageSize: "Page size",
@@ -182,13 +188,13 @@
       faqHeading: "Frequently Asked Questions",
 
       homeFaqQ1: "Do I need to sign up or create an account?",
-      homeFaqA1: "No. All 8 tools are ready to use immediately with no sign-up, no login, and no daily limits.",
+      homeFaqA1: "No. All 10 tools are ready to use immediately with no sign-up, no login, and no daily limits.",
       homeFaqQ2: "Are my PDF files uploaded to a server?",
       homeFaqA2: "Never. All parsing, conversion, merging, splitting, and compression run locally in your browser memory—your files never leave your device.",
       homeFaqQ3: "Are these online PDF tools completely free?",
       homeFaqA3: "Yes. Every tool on this site is 100% free with no paywalls, watermarks, or popups.",
       homeFaqQ4: "What tools are included?",
-      homeFaqA4: "PDF tools: convert PDF to Word (.docx), Word (.docx) to PDF, PDF to Excel (.xlsx), merge PDFs, compress PDFs to a target size, split PDFs, and convert JPG/PNG images to PDF. AI tools: an Image Prompt Builder for Midjourney, Stable Diffusion, and DALL·E prompts.",
+      homeFaqA4: "PDF tools: convert PDF to Word (.docx), Word (.docx) to PDF, PDF to Excel (.xlsx), merge PDFs, compress PDFs to a target size, split PDFs, and convert JPG/PNG images to PDF. AI tools: a Background Remover, a Math Solver, and Text to Speech.",
 
       wordFaqQ1: "Does this tool output an editable Word (.docx) document?",
       wordFaqA1: "Yes. It extracts text and basic paragraphs from your PDF into a standard .docx file you can edit in Microsoft Word, Google Docs, or WPS.",
