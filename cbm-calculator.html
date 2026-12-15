@@ -3,55 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CBM & Chargeable Weight Calculator — Air, Express, Sea LCL 体积重/计费重计算器</title>
+<title>CBM & Chargeable Weight Calculator — Air, Express, Sea LCL</title>
 <meta name="description" content="Free CBM calculator: cubic meters, volumetric and chargeable weight for air freight (÷6000), express (÷5000) and sea LCL (W/M), container fill for 20ft/40ft/40HQ, plus an Amazon FBA carton check. Runs 100% in your browser.">
 <link rel="canonical" href="https://huangjun430-ctrl.github.io/free-pdf-tools/cbm-calculator.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231a56db'/%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
 <style>
-  :root{--bg:#0f172a;--card:#1e293b;--ink:#e2e8f0;--mut:#94a3b8;--acc:#38bdf8;--ok:#4ade80;--warn:#fbbf24}
-  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
-  main{max-width:880px;margin:0 auto;padding:28px 18px 60px}
-  h1{font-size:26px;margin:0 0 6px} .sub{color:var(--mut);margin:0 0 22px;line-height:1.55}
-  .card{background:var(--card);border:1px solid #334155;border-radius:14px;padding:18px;margin-bottom:16px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
-  label{font-size:13px;color:var(--mut);display:block;margin-bottom:5px}
-  input{width:100%;padding:10px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:var(--ink);font-size:16px}
-  .rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-  .stat{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:12px}
-  .stat b{font-size:21px;color:var(--acc);display:block} .stat span{font-size:12.5px;color:var(--mut);line-height:1.45;display:block;margin-top:3px}
-  .bar{height:9px;background:#334155;border-radius:99px;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;background:var(--acc);width:0}
-  .ok{color:var(--ok)} .warn{color:var(--warn)} p,li{line-height:1.65;color:#cbd5e1} h2{font-size:18px;margin:26px 0 8px}
-  table{width:100%;border-collapse:collapse;font-size:14px} td,th{border-bottom:1px solid #334155;padding:8px 6px;text-align:left}
-  .note{font-size:13px;color:var(--mut)}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#0f172a;background:#f8fafc}
+  a{color:#1a56db;text-decoration:none}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header{background:#fff;border-bottom:1px solid #e3e8f0}
+  .header-in{display:flex;align-items:center;justify-content:space-between;height:60px;max-width:1080px;margin:0 auto;padding:0 20px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;color:#0f172a}
+  .brand-mark{width:28px;height:28px;border-radius:7px;background:#1a56db;display:grid;place-items:center}
+  nav{display:flex;gap:22px;font-size:14.5px}
+  nav a{color:#475569} nav a:hover{color:#1a56db}
+  main{padding:40px 0 64px}
+  h1{font-size:30px;margin:0 0 10px;letter-spacing:-.4px}
+  .sub{color:#5b6b82;line-height:1.65;margin:0 0 26px;max-width:760px}
+  .card{background:#fff;border:1px solid #e3e8f0;border-radius:16px;padding:24px;margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+  label{font-size:13px;color:#5b6b82;display:block;margin-bottom:6px;font-weight:600}
+  input{width:100%;padding:11px 12px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-size:16px}
+  input:focus{outline:2px solid #1a56db;outline-offset:1px;border-color:#1a56db}
+  .rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .stat{background:#fff;border:1px solid #e3e8f0;border-radius:14px;padding:18px}
+  .stat b{font-size:23px;color:#1a56db;display:block;margin-bottom:4px}
+  .stat span{font-size:13.5px;color:#5b6b82;line-height:1.55;display:block}
+  .bar{height:8px;background:#e8effc;border-radius:99px;overflow:hidden;margin-top:10px}
+  .bar i{display:block;height:100%;background:#1a56db;width:0}
+  .ok{color:#15803d}.warn{color:#b45309}
+  h2{font-size:20px;margin:34px 0 10px}
+  p,li{line-height:1.7;color:#334155}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff;border:1px solid #e3e8f0;border-radius:12px;overflow:hidden}
+  td,th{border-bottom:1px solid #e3e8f0;padding:11px 14px;text-align:left}
+  th{background:#f1f5f9}
+  .note{font-size:13.5px;color:#64748b;line-height:1.65}
+  footer{border-top:1px solid #e3e8f0;padding:22px 0 30px;color:#64748b;font-size:13.5px}
+  @media(max-width:700px){nav{display:none}h1{font-size:25px}}
 </style>
 </head>
 <body>
-<main>
-  <p class="note"><a href="index.html" style="color:#38bdf8">← Free Tools</a> · <a href="../" style="color:#38bdf8">Home</a></p>
+<header>
+  <div class="header-in">
+    <a class="brand" href="../">
+      <span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+      Free Tools
+    </a>
+    <nav>
+      <a href="cbm-calculator.html">Logistics</a>
+      <a href="index.html">PDF Tools</a>
+      <a href="background-remover.html">AI Tools</a>
+      <a href="index.html">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
   <h1>CBM &amp; Chargeable Weight Calculator</h1>
-  <p class="sub">Cubic meters, volumetric weight and the weight you actually pay for — air freight (÷6,000), express courier (÷5,000), sea LCL (W/M) — plus container fill and an Amazon FBA carton check. 100% browser-based, nothing is uploaded. <br>体积（CBM）、抛货体积重与计费重一次算清：空运 ÷6000、快递 ÷5000、海运拼箱按 W/M，附集装箱装载率与亚马逊 FBA 纸箱合规检查。</p>
+  <p class="sub">Cubic meters, volumetric weight and the weight you actually pay for — air freight (÷6,000), express courier (÷5,000) and sea LCL (W/M) — plus container fill and an Amazon FBA carton check. 100% browser-based, nothing is uploaded.</p>
 
   <section class="card" aria-label="Carton inputs">
     <div class="grid">
-      <div><label for="l">Length 长 (cm)</label><input id="l" type="number" min="0" step="any" value="60"></div>
-      <div><label for="w">Width 宽 (cm)</label><input id="w" type="number" min="0" step="any" value="40"></div>
-      <div><label for="h">Height 高 (cm)</label><input id="h" type="number" min="0" step="any" value="40"></div>
-      <div><label for="q">Cartons 箱数</label><input id="q" type="number" min="0" step="1" value="100"></div>
-      <div><label for="kg">Gross weight / carton 单箱毛重 (kg)</label><input id="kg" type="number" min="0" step="any" value="15"></div>
+      <div><label for="l">Length (cm)</label><input id="l" type="number" min="0" step="any" value="60"></div>
+      <div><label for="w">Width (cm)</label><input id="w" type="number" min="0" step="any" value="40"></div>
+      <div><label for="h">Height (cm)</label><input id="h" type="number" min="0" step="any" value="40"></div>
+      <div><label for="q">Cartons</label><input id="q" type="number" min="0" step="1" value="100"></div>
+      <div><label for="kg">Gross weight / carton (kg)</label><input id="kg" type="number" min="0" step="any" value="15"></div>
     </div>
   </section>
 
   <section class="rows" id="out" aria-live="polite"></section>
 
-  <h2>How chargeable weight works 计费重怎么算</h2>
-  <p>Carriers bill the greater of actual gross weight and volumetric weight. Volumetric weight = L × W × H (cm) × cartons ÷ divisor. Air cargo uses 6,000 (IATA, 1 CBM ≈ 167 kg), express couriers 5,000 (1 CBM = 200 kg). Sea LCL is billed per revenue ton (W/M): the greater of cubic meters and metric tons. 承运人按实重与体积重取大计费；海运拼箱按 W/M 取大（1 立方米 = 1 吨）。</p>
+  <h2>How chargeable weight works</h2>
+  <p>Carriers bill the greater of actual gross weight and volumetric weight. Volumetric weight = L × W × H (cm) × cartons ÷ divisor. Air cargo uses 6,000 (IATA, 1 CBM ≈ 167 kg), express couriers 5,000 (1 CBM = 200 kg). Sea LCL is billed per revenue ton (W/M): the greater of cubic meters and metric tons.</p>
   <table>
-    <tr><th>Mode 运输方式</th><th>Divisor 除数</th><th>1 CBM counts as</th></tr>
-    <tr><td>Air freight 空运</td><td>6,000</td><td>≈167 kg</td></tr>
-    <tr><td>Express courier 快递</td><td>5,000</td><td>200 kg</td></tr>
-    <tr><td>Sea LCL 海运拼箱</td><td>W/M</td><td>1,000 kg (1 revenue ton)</td></tr>
+    <tr><th>Mode</th><th>Divisor</th><th>1 CBM counts as</th></tr>
+    <tr><td>Air freight</td><td>6,000</td><td>≈167 kg</td></tr>
+    <tr><td>Express courier</td><td>5,000</td><td>200 kg</td></tr>
+    <tr><td>Sea LCL</td><td>W/M</td><td>1,000 kg (1 revenue ton)</td></tr>
   </table>
-  <p class="note">Container fill uses rated internal volumes (20ft ≈33 CBM, 40ft ≈67 CBM, 40HQ ≈76 CBM); real loads rarely exceed 85–90% because cartons don't tile perfectly. FBA check uses Amazon US limits for multi-item cartons: max 36 × 25 × 25 in and 50 lb per carton — always confirm current rules in Seller Central before packing. Estimates only; your forwarder's tariff and rounding rules govern the final invoice.</p>
+  <p class="note">Container fill uses rated internal volumes (20ft ≈33 CBM, 40ft ≈67 CBM, 40HQ ≈76 CBM); real loads rarely exceed 85–90% because cartons don't tile perfectly. The FBA check uses Amazon US limits for multi-item cartons: max 36 × 25 × 25 in and 50 lb per carton — always confirm current rules in Seller Central before packing. Estimates only; your forwarder's tariff and rounding rules govern the final invoice.</p>
 </main>
+
+<footer>
+  <div class="wrap">Free Tools — free, fast, local. Your files never leave your device.</div>
+</footer>
+
 <script>
 const $=id=>document.getElementById(id), fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:0}):'—';
 function calc(){
@@ -61,16 +99,16 @@ function calc(){
   const dims=[L,W,H].map(x=>x/2.54).sort((a,b)=>b-a), lb=KG*2.20462;
   const fbaOk=dims[0]<=36&&dims[1]<=25&&dims[2]<=25&&lb<=50;
   const card=(v,label,extra='')=>`<div class="stat"><b>${v}</b><span>${label}</span>${extra}</div>`;
-  const fill=(name,cap)=>card(fmt(cbm/cap*100,1)+'%',`${name} fill 装载率 (${fmt(cbm)} / ${cap} CBM)`,`<div class="bar"><i style="width:${Math.min(100,cbm/cap*100)}%"></i></div>`);
+  const fill=(name,cap)=>card(fmt(cbm/cap*100,1)+'%',`${name} fill (${fmt(cbm)} / ${cap} CBM)`,`<div class="bar"><i style="width:${Math.min(100,cbm/cap*100)}%"></i></div>`);
   $('out').innerHTML=[
-    card(fmt(cbm,3)+' CBM',`Total volume 总体积 · ${fmt(cbm*35.3147,1)} cu ft · ${fmt(cbm/Q||0,3)} CBM/carton`),
-    card(fmt(gross,1)+' kg','Total gross weight 总毛重'),
-    card(fmt(Math.max(gross,air),1)+' kg',`Air chargeable 空运计费重 (volumetric 体积重 ${fmt(air,1)} kg, ÷6000)`),
-    card(fmt(Math.max(gross,exp),1)+' kg',`Express chargeable 快递计费重 (volumetric 体积重 ${fmt(exp,1)} kg, ÷5000)`),
-    card(fmt(seaRT,2)+' RT',`Sea LCL 海运拼箱 W/M (${fmt(cbm,2)} CBM vs ${fmt(gross/1000,2)} t, take greater 取大)`),
+    card(fmt(cbm,3)+' CBM',`Total volume · ${fmt(cbm*35.3147,1)} cu ft · ${fmt(cbm/Q||0,3)} CBM per carton`),
+    card(fmt(gross,1)+' kg','Total gross weight'),
+    card(fmt(Math.max(gross,air),1)+' kg',`Air chargeable weight (volumetric ${fmt(air,1)} kg, ÷6000)`),
+    card(fmt(Math.max(gross,exp),1)+' kg',`Express chargeable weight (volumetric ${fmt(exp,1)} kg, ÷5000)`),
+    card(fmt(seaRT,2)+' RT',`Sea LCL W/M (${fmt(cbm,2)} CBM vs ${fmt(gross/1000,2)} t, greater applies)`),
     fill('20ft',33),fill('40ft',67),fill('40HQ',76),
     card(fbaOk?'<span class="ok">FBA OK ✓</span>':'<span class="warn">FBA over limit ⚠</span>',
-      `Per carton 单箱 ${dims.map(x=>fmt(x,1)).join(' × ')} in, ${fmt(lb,1)} lb (US limit 36×25×25 in, 50 lb)`)
+      `Per carton ${dims.map(x=>fmt(x,1)).join(' × ')} in, ${fmt(lb,1)} lb (US limit 36×25×25 in, 50 lb)`)
   ].join('');
 }
 document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();
