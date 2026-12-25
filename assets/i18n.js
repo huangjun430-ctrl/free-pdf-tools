@@ -188,7 +188,7 @@
       faqHeading: "Frequently Asked Questions",
 
       homeFaqQ1: "Do I need to sign up or create an account?",
-      homeFaqA1: "No. All 11 tools are ready to use immediately with no sign-up, no login, and no daily limits.",
+      homeFaqA1: "No. All 12 tools are ready to use immediately with no sign-up, no login, and no daily limits.",
       homeFaqQ2: "Are my PDF files uploaded to a server?",
       homeFaqA2: "Never. All parsing, conversion, merging, splitting, and compression run locally in your browser memory—your files never leave your device.",
       homeFaqQ3: "Are these online PDF tools completely free?",
