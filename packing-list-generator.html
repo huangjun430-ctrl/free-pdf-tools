@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Packing List Generator — Free, No Sign-up</title>
+<meta name="description" content="Create a clean English packing list in your browser. Add cartons, quantities, weights and volume, totals calculate automatically, then print or save as PDF.">
+<style>
+*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f4f6f8;color:#17202a}
+.wrap{max-width:980px;margin:0 auto;padding:24px 16px 48px}h1{font-size:28px;margin:8px 0 4px}.sub{color:#5b6b7a;margin:0 0 20px}
+.card{background:#fff;border:1px solid #dfe6ec;border-radius:12px;padding:18px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{font-size:13px;font-weight:700;color:#405060;display:block;margin-bottom:5px}
+input,textarea{width:100%;padding:10px;border:1px solid #cbd6df;border-radius:8px;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{background:#eef3f7;text-align:left;padding:9px 6px}td{padding:6px;border-top:1px solid #e6edf2}
+td input{padding:8px 6px}.num{width:92px}button{border:0;border-radius:8px;padding:11px 16px;font-size:15px;cursor:pointer}
+.primary{background:#1463d8;color:#fff}.ghost{background:#e8eef4}.del{background:#fff;color:#c0392b;padding:6px}
+.totals{display:flex;gap:24px;flex-wrap:wrap;font-size:16px}.totals b{font-size:20px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.scroll{overflow-x:auto}}
+@media print{body{background:#fff}.noprint{display:none!important}.wrap{padding:0}.card{border:0;padding:8px}input,textarea{border:0;padding:2px}}
+</style></head><body><div class="wrap">
+<h1>Packing List Generator</h1><p class="sub">Free and private — everything runs in your browser. Fill it in, then print or save as PDF.</p>
+<div class="card"><div class="grid">
+<div><label>Shipper</label><textarea id="shipper" rows="3">Example Trading Co., Ltd.
+Changsha, Hunan, China</textarea></div>
+<div><label>Consignee</label><textarea id="consignee" rows="3">Customer Name
+Customer Address</textarea></div>
+<div><label>Invoice / Order No.</label><input id="inv" value="INV-2026-001"></div>
+<div><label>Date</label><input id="date" type="date"></div>
+</div></div>
+<div class="card"><div class="scroll"><table><thead><tr><th>#</th><th>Description of Goods</th><th>Cartons</th><th>Qty (pcs)</th><th>Net Weight (kg)</th><th>Gross Weight (kg)</th><th>Volume (CBM)</th><th class="noprint"></th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<p class="noprint"><button class="ghost" onclick="addRow()">+ Add item</button></p>
+<div class="totals"><span>Total cartons <b id="tCartons">0</b></span><span>Total qty <b id="tQty">0</b></span><span>Net <b id="tNet">0 kg</b></span><span>Gross <b id="tGross">0 kg</b></span><span>Volume <b id="tCbm">0 CBM</b></span></div></div>
+<p class="noprint"><button class="primary" onclick="window.print()">Print / Save as PDF</button></p>
+</div><script>
+const rows=document.getElementById('rows');document.getElementById('date').value=new Date().toISOString().slice(0,10);
+function addRow(d='Cartons of goods',c=100,q=1000,n=900,g=1000,v=2.5){const tr=document.createElement('tr');
+tr.innerHTML=`<td class="idx"></td><td><input value="${d}"></td>`+[c,q,n,g,v].map(x=>`<td><input class="num" type="number" min="0" step="any" value="${x}" oninput="calc()"></td>`).join('')+`<td class="noprint"><button class="del" onclick="this.closest('tr').remove();calc()">✕</button></td>`;
+rows.appendChild(tr);calc()}
+function calc(){let t=[0,0,0,0,0];[...rows.children].forEach((tr,i)=>{tr.querySelector('.idx').textContent=i+1;
+tr.querySelectorAll('.num').forEach((el,j)=>t[j]+=parseFloat(el.value)||0)});
+tCartons.textContent=t[0];tQty.textContent=t[1].toLocaleString();tNet.textContent=t[2].toFixed(1)+' kg';
+tGross.textContent=t[3].toFixed(1)+' kg';tCbm.textContent=t[4].toFixed(3)+' CBM'}
+addRow('Cartons of cakes',800,8000,7200,8000,18.4);addRow('Cartons of drinks',200,2400,1800,2000,4.6);
+</script></body></html>
