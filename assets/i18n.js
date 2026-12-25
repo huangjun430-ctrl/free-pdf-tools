@@ -18,7 +18,7 @@
       homePageTitle: "Free Tools — PDF Tools, Background Remover, Math Solver & Text to Speech, 100% Browser-Based",
       homeMetaDesc: "Free online tools that run entirely in your browser: PDF to Word, Word to PDF, PDF to Excel, Merge, Compress, Split, JPG to PDF, plus a Background Remover, Math Solver, and Text to Speech. No uploads, no sign-up.",
       heroTitle: "Free, Fast, Local Tools",
-      heroSubtitle: "11 free tools that run entirely in your browser. No uploads, no accounts, no popups.",
+      heroSubtitle: "12 free tools that run entirely in your browser. No uploads, no accounts, no popups.",
       privacyBadge: "🔒 Promise: Your files never leave your computer",
       openTool: "Open Tool →",
 
